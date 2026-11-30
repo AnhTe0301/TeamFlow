@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+/* Tailwind v4 mặc định viền màu chữ; đổi về xám nhạt cho dễ nhìn */
+@layer base {
+  *, ::after, ::before { border-color: var(--color-slate-200, currentColor); }
+}
