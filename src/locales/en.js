@@ -41,6 +41,7 @@ export default {
   'errors.not_found': 'Not found',
   'errors.invalid_transition': 'Not allowed in the current status',
   'errors.state_changed': 'This task just changed, please reload',
+  'errors.server_error': 'Something went wrong, please try again',
 
   // --- Placeholder pages ---
   'app.name': 'TeamFlow',
