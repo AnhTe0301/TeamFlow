@@ -35,11 +35,16 @@ export function createFakeSupabase(seed = {}) {
     update(changes) { this.mode = 'update'; this.payload = changes; return this; }
     delete() { this.mode = 'delete'; return this; }
     eq(col, val) { this.filters.push([col, val]); return this; }
+    in(col, vals) { this.inFilters = [...(this.inFilters ?? []), [col, vals]]; return this; }
+    order(col, { ascending = true } = {}) { this.orderBy = [col, ascending]; return this; }
     maybeSingle() { return this.exec('maybe'); }
     single() { return this.exec('single'); }
     then(resolve, reject) { return this.exec('many').then(resolve, reject); }
 
-    match(row) { return this.filters.every(([c, v]) => row[c] === v); }
+    match(row) {
+      return this.filters.every(([c, v]) => row[c] === v) &&
+        (this.inFilters ?? []).every(([c, vals]) => vals.includes(row[c]));
+    }
 
     shape(row) {
       const out = { ...row };
@@ -85,6 +90,10 @@ export function createFakeSupabase(seed = {}) {
         result = rows.filter((r) => this.match(r));
       }
 
+      if (this.orderBy) {
+        const [col, asc] = this.orderBy;
+        result = [...result].sort((a, b) => (a[col] < b[col] ? -1 : a[col] > b[col] ? 1 : 0) * (asc ? 1 : -1));
+      }
       const data = result.map((r) => this.shape(r));
       if (kind === 'many') return { data, error: null };
       if (kind === 'maybe') return { data: data[0] ?? null, error: null };
