@@ -43,6 +43,9 @@ export default {
   'errors.invalid_transition': 'Không thể thực hiện ở trạng thái hiện tại',
   'errors.state_changed': 'Công việc vừa thay đổi, vui lòng tải lại trang',
   'errors.server_error': 'Có lỗi xảy ra, vui lòng thử lại',
+  'errors.invalid_credentials': 'Email hoặc mật khẩu không đúng',
+  'errors.email_taken': 'Email này đã được đăng ký',
+  'errors.email_not_confirmed': 'Email chưa được xác nhận, vui lòng kiểm tra hộp thư',
 
   // --- Khóa cho các trang tạm (Thành viên 2 sửa/thêm thoải mái) ---
   'app.name': 'TeamFlow',
