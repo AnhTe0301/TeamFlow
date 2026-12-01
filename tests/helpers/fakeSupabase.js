@@ -35,6 +35,8 @@ export function createFakeSupabase(seed = {}) {
     update(changes) { this.mode = 'update'; this.payload = changes; return this; }
     delete() { this.mode = 'delete'; return this; }
     eq(col, val) { this.filters.push([col, val]); return this; }
+    gt(col, val) { this.gtFilters = [...(this.gtFilters ?? []), [col, val]]; return this; }
+    limit(n) { this.limitN = n; return this; }
     in(col, vals) { this.inFilters = [...(this.inFilters ?? []), [col, vals]]; return this; }
     order(col, { ascending = true } = {}) { this.orderBy = [col, ascending]; return this; }
     maybeSingle() { return this.exec('maybe'); }
@@ -43,7 +45,8 @@ export function createFakeSupabase(seed = {}) {
 
     match(row) {
       return this.filters.every(([c, v]) => row[c] === v) &&
-        (this.inFilters ?? []).every(([c, vals]) => vals.includes(row[c]));
+        (this.inFilters ?? []).every(([c, vals]) => vals.includes(row[c])) &&
+        (this.gtFilters ?? []).every(([c, v]) => row[c] > v);
     }
 
     shape(row) {
@@ -92,8 +95,14 @@ export function createFakeSupabase(seed = {}) {
 
       if (this.orderBy) {
         const [col, asc] = this.orderBy;
-        result = [...result].sort((a, b) => (a[col] < b[col] ? -1 : a[col] > b[col] ? 1 : 0) * (asc ? 1 : -1));
+        // Trùng giá trị thì dòng thêm sau coi như "sau" (giống created_at tăng dần)
+        const idx = new Map(rows.map((r, i) => [r, i]));
+        result = [...result].sort((a, b) => {
+          const cmp = (a[col] < b[col] ? -1 : a[col] > b[col] ? 1 : 0) || idx.get(a) - idx.get(b);
+          return asc ? cmp : -cmp;
+        });
       }
+      if (this.limitN !== undefined) result = result.slice(0, this.limitN);
       const data = result.map((r) => this.shape(r));
       if (kind === 'many') return { data, error: null };
       if (kind === 'maybe') return { data: data[0] ?? null, error: null };
