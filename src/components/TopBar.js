@@ -81,7 +81,9 @@ function FullTopBar({ pathname, onOpenMenu, t }) {
             <IconPlus className="h-[18px] w-[18px]" />
           </button>
           <NotificationBell />
-          <ThemeSwitch className="hidden sm:inline-flex" />
+          <span className="hidden sm:inline-flex">
+            <ThemeSwitch />
+          </span>
           <span className="hidden sm:inline-flex">
             <LanguageSwitch />
           </span>

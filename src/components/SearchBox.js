@@ -73,7 +73,7 @@ export default function SearchBox({ className = '' }) {
 
   return (
     <div ref={boxRef} className={`relative ${className}`}>
-      <label className="flex h-9 items-center gap-2 rounded-lg border bg-panel px-3 text-sm text-muted focus-within:border-accent">
+      <label className="flex h-9 items-center gap-2 rounded-lg border bg-panel px-3 text-sm text-muted transition focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/30">
         <IconSearch className="h-4 w-4 shrink-0" />
         <input
           ref={inputRef}

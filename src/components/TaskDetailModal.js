@@ -14,6 +14,7 @@ import Modal from './Modal';
 import Avatar from './Avatar';
 import TaskTimeline, { formatDay } from './TaskTimeline';
 import { StatusPill, deadlineTag } from './TaskCard';
+import { FIELD } from './fieldStyles';
 
 const MAX_FILE = 10 * 1024 * 1024; // 10MB (SPEC 5.2)
 const ACCEPT = 'image/jpeg,image/png,image/webp,image/gif,application/pdf,.docx,.zip';
@@ -312,7 +313,7 @@ function RequestChangesForm({ busy, onCancel, onSubmit }) {
 
   const option = (value, label, hint) => (
     <label className={`flex cursor-pointer gap-3 rounded-lg border p-3 ${reset === value ? 'border-accent bg-accent-soft' : 'hover:bg-hover'}`}>
-      <input type="radio" name="reset_submit" className="mt-1" checked={reset === value} onChange={() => setReset(value)} />
+      <input type="radio" name="reset_submit" className="mt-1 accent-accent" checked={reset === value} onChange={() => setReset(value)} />
       <span>
         <span className="block text-sm font-medium text-fg">{label}</span>
         <span className="block text-xs text-muted">{hint}</span>
@@ -402,8 +403,7 @@ function Hint({ children }) {
   return <p className="rounded-lg border border-sky-500/30 bg-sky-500/10 px-3 py-2 text-sm text-sky-800 dark:text-sky-200">{children}</p>;
 }
 
-const inputClass =
-  'w-full rounded-lg border bg-panel-2 px-3 py-2 text-sm text-fg outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/30 disabled:opacity-60';
+const inputClass = FIELD;
 const btnBase = 'rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50';
 const btnPrimary = `${btnBase} bg-accent text-white hover:opacity-90`;
 const btnSuccess = `${btnBase} bg-emerald-600 text-white hover:bg-emerald-500`;

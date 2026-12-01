@@ -11,6 +11,7 @@ import { ProjectDot } from './TaskCard';
 import Modal from './Modal';
 import { errorText } from './errorText';
 import { IconHome, IconPlus } from './Icons';
+import { FIELD, FOCUS_RING } from './fieldStyles';
 
 const INVITE_RE = /^TF-\d{4}$/;
 
@@ -116,7 +117,7 @@ function JoinBox({ onJoined }) {
           placeholder="TF-1234"
           maxLength={7}
           aria-label={t('login.invite_code')}
-          className="w-0 min-w-0 flex-1 rounded-lg border bg-panel-2 px-2.5 py-2 font-mono text-sm uppercase text-fg outline-none focus:border-accent"
+          className={`w-0 min-w-0 flex-1 rounded-lg border bg-panel-2 px-2.5 py-2 font-mono text-sm uppercase text-fg ${FOCUS_RING}`}
         />
         <button type="submit" disabled={busy} className="shrink-0 rounded-lg border bg-panel px-3 py-2 text-sm font-medium text-fg hover:bg-hover disabled:opacity-60">
           {busy ? '…' : t('login.join_submit')}
@@ -156,7 +157,7 @@ export function CreateProjectForm({ onDone }) {
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder={t('login.project_name_placeholder')}
-          className="w-full rounded-lg border bg-panel-2 px-3 py-2 text-sm text-fg outline-none focus:border-accent"
+          className={FIELD}
         />
       </label>
       {error && <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-300">{error}</p>}
