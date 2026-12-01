@@ -10,6 +10,7 @@ import { useT } from '@/lib/i18n';
 import { useAuth } from '@/lib/auth';
 import { signIn, signUp, signOut, getSession } from '@/services/authService';
 import { createProject, joinProject } from '@/services/projectService';
+import { FIELD } from '@/components/fieldStyles';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const INVITE_RE = /^TF-\d{4}$/;
@@ -308,8 +309,7 @@ function ProjectSetup({ user, onSwitchAccount }) {
 }
 
 // ---------------- Thành phần nhỏ dùng chung trong file ----------------
-const inputClass =
-  'w-full rounded-lg border bg-panel-2 px-3 py-2 text-sm text-fg outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/30';
+const inputClass = FIELD;
 const primaryButton =
   'rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60';
 const secondaryButton =

@@ -20,6 +20,7 @@ import Avatar from '@/components/Avatar';
 import { ProjectDot } from '@/components/TaskCard';
 import { errorText } from '@/components/errorText';
 import { IconChart, IconList, IconPlus, IconUsers } from '@/components/Icons';
+import { FOCUS_RING } from '@/components/fieldStyles';
 
 export default function WorkspaceView() {
   return (
@@ -125,7 +126,7 @@ function Workspace() {
           {isDemo && (
             <label className="flex items-center gap-2 rounded-lg border border-dashed border-amber-500/40 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-800 dark:text-amber-200">
               {t('detail.viewing_as')}
-              <select className="rounded border bg-panel px-1.5 py-0.5 text-xs text-fg" value={demoUserId} onChange={(e) => setDemoUserId(e.target.value)}>
+              <select className={`rounded border bg-panel px-1.5 py-0.5 text-xs text-fg ${FOCUS_RING}`} value={demoUserId} onChange={(e) => setDemoUserId(e.target.value)}>
                 {project.members.map((m) => (
                   <option key={m.user_id} value={m.user_id}>
                     {m.full_name} ({t('role.' + m.role)})
@@ -233,7 +234,7 @@ function MembersList({ project, myId, myRole, onChanged }) {
                 value={m.role}
                 disabled={busyId === m.user_id}
                 onChange={(e) => update(m.user_id, e.target.value)}
-                className="rounded-lg border bg-panel-2 px-2 py-1.5 text-sm text-fg"
+                className={`rounded-lg border bg-panel-2 px-2 py-1.5 text-sm text-fg ${FOCUS_RING} disabled:opacity-60`}
               >
                 <option value="reviewer">{t('role.reviewer')}</option>
                 <option value="member">{t('role.member')}</option>

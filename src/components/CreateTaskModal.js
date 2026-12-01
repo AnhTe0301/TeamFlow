@@ -10,6 +10,7 @@ import { todayVN } from '@/lib/time';
 import { createTask } from '@/services/taskService';
 import Modal from './Modal';
 import { errorText } from './errorText';
+import { FIELD } from './fieldStyles';
 
 export default function CreateTaskModal({ open, project, projects, myId, myRole, roleIn, initialTitle = '', onClose, onCreated }) {
   const { t } = useT();
@@ -179,5 +180,4 @@ function Field({ label, htmlFor, hint, children }) {
   );
 }
 
-const inputClass =
-  'w-full rounded-lg border bg-panel-2 px-3 py-2 text-sm text-fg outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20 disabled:opacity-60';
+const inputClass = FIELD;

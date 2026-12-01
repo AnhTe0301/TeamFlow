@@ -11,6 +11,7 @@ import { uploadFile } from '@/lib/storage';
 import { getMessages, sendMessage, subscribeMessages } from '@/services/chatService';
 import ChatBubble from './ChatBubble';
 import MentionPopup, { filterMembers } from './MentionPopup';
+import { FOCUS_RING } from './fieldStyles';
 
 const MAX_FILE = 10 * 1024 * 1024; // 10MB (SPEC 5.2)
 const ACCEPT = 'image/jpeg,image/png,image/webp,image/gif,application/pdf,.docx,.zip';
@@ -270,7 +271,7 @@ export default function ChatPanel({ project, myId, onOpenTask, onCreateTaskFrom 
             onClick={(e) => updatePopup(text, e.currentTarget.selectionStart)}
             onBlur={() => setTimeout(() => setPopup(null), 150)}
             placeholder={t('chat.placeholder')}
-            className="max-h-32 min-h-[40px] flex-1 resize-none rounded-lg border bg-panel-2 px-3 py-2 text-sm text-fg outline-none focus:border-accent focus:ring-2 focus:ring-accent/30"
+            className={`max-h-32 min-h-[40px] flex-1 resize-none rounded-lg border bg-panel-2 px-3 py-2 text-sm text-fg ${FOCUS_RING}`}
           />
 
           <button
