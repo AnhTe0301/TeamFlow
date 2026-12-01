@@ -58,6 +58,12 @@ export default {
   'workspace.chat': 'Team chat',
   'workspace.assignee': 'Assignee',
   'workspace.deadline': 'Deadline',
+  'task.reviewer': 'Reviewer',
+  'task.hours_left': '{n}h left',
+  'task.days_late': '{n}d late',
+  'task.updates_count': '{n} updates',
+  'board.all': 'All',
+  'board.empty': 'No tasks',
   'chat.bot': 'Bot',
   'placeholder.note': 'Temporary page with sample data. Member 2 will replace it with the real UI.',
 };
