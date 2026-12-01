@@ -4,12 +4,13 @@
 //  - Tab "Công việc": bảng công việc (lọc trạng thái, nhãn hạn) + khung chat bên phải.
 //  - Tab "Bảng điểm": điểm đóng góp từng thành viên (SPEC 2.8).
 //  - Tab "Thành viên": danh sách + vai trò; trưởng nhóm đổi Người duyệt / Thành viên (PATCH /api/projects/role).
+//    Cuối tab: "Xóa nhóm" (chỉ trưởng nhóm, phải gõ lại tên nhóm để xác nhận) — DELETE /api/projects.
 //  - Mở thẳng một công việc bằng ?task=<id> (từ tìm kiếm, thông báo, Trang chủ).
 import { Suspense, useEffect, useState } from 'react';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { useT } from '@/lib/i18n';
 import { getTask } from '@/services/taskService';
-import { changeRole } from '@/services/projectService';
+import { changeRole, deleteProject } from '@/services/projectService';
 import { useAppData } from '@/components/AppData';
 import TaskBoard from '@/components/TaskBoard';
 import TaskDetailModal from '@/components/TaskDetailModal';
@@ -17,10 +18,11 @@ import CreateTaskModal from '@/components/CreateTaskModal';
 import ChatPanel from '@/components/ChatPanel';
 import Scoreboard from '@/components/Scoreboard';
 import Avatar from '@/components/Avatar';
+import Modal from '@/components/Modal';
 import { ProjectDot } from '@/components/TaskCard';
 import { errorText } from '@/components/errorText';
 import { IconChart, IconList, IconPlus, IconUsers } from '@/components/Icons';
-import { FOCUS_RING } from '@/components/fieldStyles';
+import { FIELD, FOCUS_RING } from '@/components/fieldStyles';
 
 export default function WorkspaceView() {
   return (
@@ -175,7 +177,20 @@ function Workspace() {
 
       {tab === 'scores' && <Scoreboard projectId={id} myId={myId} />}
 
-      {tab === 'members' && <MembersList project={project} myId={myId} myRole={myRole} onChanged={reload} />}
+      {tab === 'members' && (
+        <div className="space-y-8">
+          <MembersList project={project} myId={myId} myRole={myRole} onChanged={reload} />
+          {myRole === 'leader' && !isDemo && (
+            <DeleteProject
+              project={project}
+              onDeleted={() => {
+                reload();
+                router.push('/dashboard');
+              }}
+            />
+          )}
+        </div>
+      )}
 
       {openTask && (
         <TaskDetailModal task={openTask} project={project} myId={myId} myRole={myRole} onClose={closeTask} onTaskChange={upsertTask} />
@@ -246,5 +261,87 @@ function MembersList({ project, myId, myRole, onChanged }) {
         ))}
       </ul>
     </div>
+  );
+}
+
+// Xóa nhóm (chỉ trưởng nhóm). Phải gõ lại đúng tên nhóm mới bấm được, vì xóa rồi không khôi phục được.
+function DeleteProject({ project, onDeleted }) {
+  const { t } = useT();
+  const [open, setOpen] = useState(false);
+  const [typed, setTyped] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const matches = typed.trim() === project.name.trim();
+
+  const close = () => {
+    if (busy) return;
+    setOpen(false);
+    setTyped('');
+    setError('');
+  };
+
+  const handleDelete = async (e) => {
+    e.preventDefault();
+    if (!matches || busy) return;
+    setBusy(true);
+    setError('');
+    try {
+      await deleteProject(project.id);
+      setOpen(false);
+      onDeleted?.();
+    } catch (err) {
+      setError(errorText(t, err));
+      setBusy(false);
+    }
+  };
+
+  return (
+    <section className="max-w-2xl rounded-xl border border-red-500/30 bg-red-500/5 p-4">
+      <h2 className="font-semibold text-red-700 dark:text-red-300">{t('workspace.danger_title')}</h2>
+      <p className="mt-1 text-sm text-muted">{t('workspace.danger_hint')}</p>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="mt-3 rounded-lg border border-red-500/50 px-3.5 py-2 text-sm font-semibold text-red-700 transition hover:bg-red-500/10 dark:text-red-300"
+      >
+        {t('workspace.delete_button')}
+      </button>
+
+      <Modal
+        open={open}
+        onClose={close}
+        size="md"
+        title={<h2 className="text-lg font-semibold text-fg">{t('workspace.delete_confirm_title', { name: project.name })}</h2>}
+      >
+        <form onSubmit={handleDelete} className="space-y-4" noValidate>
+          <p className="text-sm text-muted">{t('workspace.danger_hint')}</p>
+          <label className="block space-y-1.5">
+            <span className="text-sm font-medium text-fg">{t('workspace.delete_confirm_label')}</span>
+            <span className="block select-all font-mono text-xs text-fg-2">{project.name}</span>
+            <input
+              className={FIELD}
+              value={typed}
+              onChange={(e) => setTyped(e.target.value)}
+              autoComplete="off"
+              autoFocus
+              disabled={busy}
+            />
+          </label>
+          {error && <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-300">{error}</p>}
+          <div className="flex justify-end gap-2">
+            <button type="button" onClick={close} disabled={busy} className="rounded-lg border px-3.5 py-2 text-sm text-fg hover:bg-hover disabled:opacity-60">
+              {t('detail.cancel')}
+            </button>
+            <button
+              type="submit"
+              disabled={!matches || busy}
+              className="rounded-lg bg-red-600 px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {busy ? '…' : t('workspace.delete_confirm_button')}
+            </button>
+          </div>
+        </form>
+      </Modal>
+    </section>
   );
 }

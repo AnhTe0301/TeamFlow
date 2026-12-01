@@ -231,5 +231,11 @@ export default {
   'workspace.tab_scores': 'Bảng điểm',
   'workspace.tab_members': 'Thành viên',
   'workspace.role_hint': 'Bạn là Trưởng nhóm: chọn ai làm Người duyệt. Người duyệt được duyệt việc của thành viên.',
+  'workspace.danger_title': 'Xóa nhóm',
+  'workspace.danger_hint': 'Xóa vĩnh viễn nhóm này cùng toàn bộ công việc, tin nhắn và file đính kèm. Không thể khôi phục.',
+  'workspace.delete_button': 'Xóa nhóm',
+  'workspace.delete_confirm_title': 'Xóa nhóm "{name}"?',
+  'workspace.delete_confirm_label': 'Gõ lại tên nhóm để xác nhận',
+  'workspace.delete_confirm_button': 'Xóa vĩnh viễn',
   'create.project': 'Nhóm',
 };
