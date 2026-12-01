@@ -42,6 +42,9 @@ export default {
   'errors.invalid_transition': 'Not allowed in the current status',
   'errors.state_changed': 'This task just changed, please reload',
   'errors.server_error': 'Something went wrong, please try again',
+  'errors.invalid_credentials': 'Incorrect email or password',
+  'errors.email_taken': 'This email is already registered',
+  'errors.email_not_confirmed': 'Email not confirmed yet, please check your inbox',
 
   // --- Placeholder pages ---
   'app.name': 'TeamFlow',

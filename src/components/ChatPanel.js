@@ -7,7 +7,7 @@
 //  - Enter để gửi, Shift + Enter để xuống dòng.
 import { useEffect, useRef, useState } from 'react';
 import { useT } from '@/lib/i18n';
-import { uploadFile } from '@/lib/storage';
+import { uploadFile, safeFileName } from '@/lib/storage';
 import { getMessages, sendMessage, subscribeMessages } from '@/services/chatService';
 import ChatBubble from './ChatBubble';
 import MentionPopup, { filterMembers } from './MentionPopup';
@@ -156,7 +156,7 @@ export default function ChatPanel({ project, myId, onOpenTask, onCreateTaskFrom 
         } catch {
           throw new Error('upload_failed');
         }
-        if (!content) content = file.name; // tin chỉ có file → content = tên file
+        if (!content) content = safeFileName(file.name); // tin chỉ có file → content = tên file (khớp tên trong đường dẫn Storage)
       }
       // Chỉ giữ người chọn từ popup mà tên vẫn còn trong nội dung
       const mention_ids = mentions.filter((m) => content.includes('@' + m.full_name)).map((m) => m.user_id);
