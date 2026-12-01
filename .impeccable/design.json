@@ -1,0 +1,769 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T14:01:23.980Z",
+  "title": "Design System: TeamFlow",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "bg",
+        "canonical": "#17191e",
+        "tonalRamp": [
+          "oklch(15% 0.004 268.2)",
+          "oklch(26% 0.007 268.2)",
+          "oklch(37% 0.010 268.2)",
+          "oklch(48% 0.010 268.2)",
+          "oklch(60% 0.010 268.2)",
+          "oklch(72% 0.010 268.2)",
+          "oklch(84% 0.007 268.2)",
+          "oklch(95% 0.004 268.2)"
+        ]
+      },
+      "bg-light": {
+        "role": "neutral",
+        "displayName": "bg-light",
+        "canonical": "#f6f7f9",
+        "tonalRamp": [
+          "oklch(15% 0.001 264.5)",
+          "oklch(26% 0.002 264.5)",
+          "oklch(37% 0.003 264.5)",
+          "oklch(48% 0.003 264.5)",
+          "oklch(60% 0.003 264.5)",
+          "oklch(72% 0.003 264.5)",
+          "oklch(84% 0.002 264.5)",
+          "oklch(95% 0.001 264.5)"
+        ]
+      },
+      "chrome": {
+        "role": "neutral",
+        "displayName": "chrome",
+        "canonical": "#131519",
+        "tonalRamp": [
+          "oklch(15% 0.003 264.4)",
+          "oklch(26% 0.006 264.4)",
+          "oklch(37% 0.009 264.4)",
+          "oklch(48% 0.009 264.4)",
+          "oklch(60% 0.009 264.4)",
+          "oklch(72% 0.009 264.4)",
+          "oklch(84% 0.006 264.4)",
+          "oklch(95% 0.003 264.4)"
+        ]
+      },
+      "chrome-light": {
+        "role": "neutral",
+        "displayName": "chrome-light",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(37% 0.000 89.9)",
+          "oklch(48% 0.000 89.9)",
+          "oklch(60% 0.000 89.9)",
+          "oklch(72% 0.000 89.9)",
+          "oklch(84% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "panel",
+        "canonical": "#1d2026",
+        "tonalRamp": [
+          "oklch(15% 0.005 264.3)",
+          "oklch(26% 0.009 264.3)",
+          "oklch(37% 0.012 264.3)",
+          "oklch(48% 0.012 264.3)",
+          "oklch(60% 0.012 264.3)",
+          "oklch(72% 0.012 264.3)",
+          "oklch(84% 0.009 264.3)",
+          "oklch(95% 0.005 264.3)"
+        ]
+      },
+      "panel-light": {
+        "role": "neutral",
+        "displayName": "panel-light",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(37% 0.000 89.9)",
+          "oklch(48% 0.000 89.9)",
+          "oklch(60% 0.000 89.9)",
+          "oklch(72% 0.000 89.9)",
+          "oklch(84% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "panel-2": {
+        "role": "neutral",
+        "displayName": "panel-2",
+        "canonical": "#23262d",
+        "tonalRamp": [
+          "oklch(15% 0.005 267.0)",
+          "oklch(26% 0.010 267.0)",
+          "oklch(37% 0.014 267.0)",
+          "oklch(48% 0.014 267.0)",
+          "oklch(60% 0.014 267.0)",
+          "oklch(72% 0.014 267.0)",
+          "oklch(84% 0.010 267.0)",
+          "oklch(95% 0.005 267.0)"
+        ]
+      },
+      "panel-2-light": {
+        "role": "neutral",
+        "displayName": "panel-2-light",
+        "canonical": "#f3f4f6",
+        "tonalRamp": [
+          "oklch(15% 0.001 264.5)",
+          "oklch(26% 0.002 264.5)",
+          "oklch(37% 0.003 264.5)",
+          "oklch(48% 0.003 264.5)",
+          "oklch(60% 0.003 264.5)",
+          "oklch(72% 0.003 264.5)",
+          "oklch(84% 0.002 264.5)",
+          "oklch(95% 0.001 264.5)"
+        ]
+      },
+      "hover": {
+        "role": "neutral",
+        "displayName": "hover",
+        "canonical": "#2a2e36",
+        "tonalRamp": [
+          "oklch(15% 0.006 264.3)",
+          "oklch(26% 0.011 264.3)",
+          "oklch(37% 0.016 264.3)",
+          "oklch(48% 0.016 264.3)",
+          "oklch(60% 0.016 264.3)",
+          "oklch(72% 0.016 264.3)",
+          "oklch(84% 0.011 264.3)",
+          "oklch(95% 0.006 264.3)"
+        ]
+      },
+      "hover-light": {
+        "role": "neutral",
+        "displayName": "hover-light",
+        "canonical": "#eceef2",
+        "tonalRamp": [
+          "oklch(15% 0.002 264.5)",
+          "oklch(26% 0.004 264.5)",
+          "oklch(37% 0.006 264.5)",
+          "oklch(48% 0.006 264.5)",
+          "oklch(60% 0.006 264.5)",
+          "oklch(72% 0.006 264.5)",
+          "oklch(84% 0.004 264.5)",
+          "oklch(95% 0.002 264.5)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "line",
+        "canonical": "#2e323b",
+        "tonalRamp": [
+          "oklch(15% 0.007 266.4)",
+          "oklch(26% 0.012 266.4)",
+          "oklch(37% 0.017 266.4)",
+          "oklch(48% 0.017 266.4)",
+          "oklch(60% 0.017 266.4)",
+          "oklch(72% 0.017 266.4)",
+          "oklch(84% 0.012 266.4)",
+          "oklch(95% 0.007 266.4)"
+        ]
+      },
+      "line-light": {
+        "role": "neutral",
+        "displayName": "line-light",
+        "canonical": "#e3e6eb",
+        "tonalRamp": [
+          "oklch(15% 0.003 260.7)",
+          "oklch(26% 0.005 260.7)",
+          "oklch(37% 0.008 260.7)",
+          "oklch(48% 0.008 260.7)",
+          "oklch(60% 0.008 260.7)",
+          "oklch(72% 0.008 260.7)",
+          "oklch(84% 0.005 260.7)",
+          "oklch(95% 0.003 260.7)"
+        ]
+      },
+      "fg": {
+        "role": "neutral",
+        "displayName": "fg",
+        "canonical": "#e9ebef",
+        "tonalRamp": [
+          "oklch(15% 0.002 264.5)",
+          "oklch(26% 0.004 264.5)",
+          "oklch(37% 0.006 264.5)",
+          "oklch(48% 0.006 264.5)",
+          "oklch(60% 0.006 264.5)",
+          "oklch(72% 0.006 264.5)",
+          "oklch(84% 0.004 264.5)",
+          "oklch(95% 0.002 264.5)"
+        ]
+      },
+      "fg-light": {
+        "role": "neutral",
+        "displayName": "fg-light",
+        "canonical": "#12151b",
+        "tonalRamp": [
+          "oklch(15% 0.005 264.2)",
+          "oklch(26% 0.009 264.2)",
+          "oklch(37% 0.013 264.2)",
+          "oklch(48% 0.013 264.2)",
+          "oklch(60% 0.013 264.2)",
+          "oklch(72% 0.013 264.2)",
+          "oklch(84% 0.009 264.2)",
+          "oklch(95% 0.005 264.2)"
+        ]
+      },
+      "fg-2": {
+        "role": "neutral",
+        "displayName": "fg-2",
+        "canonical": "#c3c8d1",
+        "tonalRamp": [
+          "oklch(15% 0.005 262.4)",
+          "oklch(26% 0.010 262.4)",
+          "oklch(37% 0.014 262.4)",
+          "oklch(48% 0.014 262.4)",
+          "oklch(60% 0.014 262.4)",
+          "oklch(72% 0.014 262.4)",
+          "oklch(84% 0.010 262.4)",
+          "oklch(95% 0.005 262.4)"
+        ]
+      },
+      "fg-2-light": {
+        "role": "neutral",
+        "displayName": "fg-2-light",
+        "canonical": "#3a4150",
+        "tonalRamp": [
+          "oklch(15% 0.011 265.4)",
+          "oklch(26% 0.019 265.4)",
+          "oklch(37% 0.027 265.4)",
+          "oklch(48% 0.027 265.4)",
+          "oklch(60% 0.027 265.4)",
+          "oklch(72% 0.027 265.4)",
+          "oklch(84% 0.019 265.4)",
+          "oklch(95% 0.011 265.4)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "muted",
+        "canonical": "#8d93a0",
+        "tonalRamp": [
+          "oklch(15% 0.008 265.9)",
+          "oklch(26% 0.014 265.9)",
+          "oklch(37% 0.020 265.9)",
+          "oklch(48% 0.020 265.9)",
+          "oklch(60% 0.020 265.9)",
+          "oklch(72% 0.020 265.9)",
+          "oklch(84% 0.014 265.9)",
+          "oklch(95% 0.008 265.9)"
+        ]
+      },
+      "muted-light": {
+        "role": "neutral",
+        "displayName": "muted-light",
+        "canonical": "#6b7280",
+        "tonalRamp": [
+          "oklch(15% 0.009 264.4)",
+          "oklch(26% 0.016 264.4)",
+          "oklch(37% 0.023 264.4)",
+          "oklch(48% 0.023 264.4)",
+          "oklch(60% 0.023 264.4)",
+          "oklch(72% 0.023 264.4)",
+          "oklch(84% 0.016 264.4)",
+          "oklch(95% 0.009 264.4)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Xanh hành động",
+        "canonical": "#4f8dfd",
+        "tonalRamp": [
+          "oklch(15% 0.071 261.2)",
+          "oklch(26% 0.125 261.2)",
+          "oklch(37% 0.179 261.2)",
+          "oklch(48% 0.179 261.2)",
+          "oklch(60% 0.179 261.2)",
+          "oklch(72% 0.179 261.2)",
+          "oklch(84% 0.125 261.2)",
+          "oklch(95% 0.071 261.2)"
+        ]
+      },
+      "accent-light": {
+        "role": "primary",
+        "displayName": "accent-light",
+        "canonical": "#2563eb",
+        "tonalRamp": [
+          "oklch(15% 0.086 262.9)",
+          "oklch(26% 0.151 262.9)",
+          "oklch(37% 0.215 262.9)",
+          "oklch(48% 0.215 262.9)",
+          "oklch(60% 0.215 262.9)",
+          "oklch(72% 0.215 262.9)",
+          "oklch(84% 0.151 262.9)",
+          "oklch(95% 0.086 262.9)"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "accent-soft",
+        "canonical": "rgba(79, 141, 253, 0.14)",
+        "tonalRamp": [
+          "oklch(15% 0.071 261.2)",
+          "oklch(26% 0.125 261.2)",
+          "oklch(37% 0.179 261.2)",
+          "oklch(48% 0.179 261.2)",
+          "oklch(60% 0.179 261.2)",
+          "oklch(72% 0.179 261.2)",
+          "oklch(84% 0.125 261.2)",
+          "oklch(95% 0.071 261.2)"
+        ]
+      },
+      "accent-soft-light": {
+        "role": "primary",
+        "displayName": "accent-soft-light",
+        "canonical": "rgba(37, 99, 235, 0.1)",
+        "tonalRamp": [
+          "oklch(15% 0.086 262.9)",
+          "oklch(26% 0.151 262.9)",
+          "oklch(37% 0.215 262.9)",
+          "oklch(48% 0.215 262.9)",
+          "oklch(60% 0.215 262.9)",
+          "oklch(72% 0.215 262.9)",
+          "oklch(84% 0.151 262.9)",
+          "oklch(95% 0.086 262.9)"
+        ]
+      },
+      "on-accent": {
+        "role": "primary",
+        "displayName": "on-accent",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(37% 0.000 89.9)",
+          "oklch(48% 0.000 89.9)",
+          "oklch(60% 0.000 89.9)",
+          "oklch(72% 0.000 89.9)",
+          "oklch(84% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "progress": {
+        "role": "secondary",
+        "displayName": "progress",
+        "canonical": "oklch(76.9% 0.188 70.08)",
+        "tonalRamp": [
+          "oklch(15% 0.075 70.1)",
+          "oklch(26% 0.132 70.1)",
+          "oklch(37% 0.188 70.1)",
+          "oklch(48% 0.188 70.1)",
+          "oklch(60% 0.188 70.1)",
+          "oklch(72% 0.188 70.1)",
+          "oklch(84% 0.132 70.1)",
+          "oklch(95% 0.075 70.1)"
+        ]
+      },
+      "progress-text": {
+        "role": "secondary",
+        "displayName": "progress-text",
+        "canonical": "oklch(87.9% 0.169 91.605)",
+        "tonalRamp": [
+          "oklch(15% 0.068 91.6)",
+          "oklch(26% 0.118 91.6)",
+          "oklch(37% 0.169 91.6)",
+          "oklch(48% 0.169 91.6)",
+          "oklch(60% 0.169 91.6)",
+          "oklch(72% 0.169 91.6)",
+          "oklch(84% 0.118 91.6)",
+          "oklch(95% 0.068 91.6)"
+        ]
+      },
+      "progress-text-light": {
+        "role": "secondary",
+        "displayName": "progress-text-light",
+        "canonical": "oklch(55.5% 0.163 48.998)",
+        "tonalRamp": [
+          "oklch(15% 0.065 49.0)",
+          "oklch(26% 0.114 49.0)",
+          "oklch(37% 0.163 49.0)",
+          "oklch(48% 0.163 49.0)",
+          "oklch(60% 0.163 49.0)",
+          "oklch(72% 0.163 49.0)",
+          "oklch(84% 0.114 49.0)",
+          "oklch(95% 0.065 49.0)"
+        ]
+      },
+      "review": {
+        "role": "secondary",
+        "displayName": "review",
+        "canonical": "oklch(62.3% 0.214 259.815)",
+        "tonalRamp": [
+          "oklch(15% 0.086 259.8)",
+          "oklch(26% 0.150 259.8)",
+          "oklch(37% 0.214 259.8)",
+          "oklch(48% 0.214 259.8)",
+          "oklch(60% 0.214 259.8)",
+          "oklch(72% 0.214 259.8)",
+          "oklch(84% 0.150 259.8)",
+          "oklch(95% 0.086 259.8)"
+        ]
+      },
+      "review-text": {
+        "role": "secondary",
+        "displayName": "review-text",
+        "canonical": "oklch(80.9% 0.105 251.813)",
+        "tonalRamp": [
+          "oklch(15% 0.042 251.8)",
+          "oklch(26% 0.073 251.8)",
+          "oklch(37% 0.105 251.8)",
+          "oklch(48% 0.105 251.8)",
+          "oklch(60% 0.105 251.8)",
+          "oklch(72% 0.105 251.8)",
+          "oklch(84% 0.073 251.8)",
+          "oklch(95% 0.042 251.8)"
+        ]
+      },
+      "review-text-light": {
+        "role": "secondary",
+        "displayName": "review-text-light",
+        "canonical": "oklch(48.8% 0.243 264.376)",
+        "tonalRamp": [
+          "oklch(15% 0.097 264.4)",
+          "oklch(26% 0.170 264.4)",
+          "oklch(37% 0.243 264.4)",
+          "oklch(48% 0.243 264.4)",
+          "oklch(60% 0.243 264.4)",
+          "oklch(72% 0.243 264.4)",
+          "oklch(84% 0.170 264.4)",
+          "oklch(95% 0.097 264.4)"
+        ]
+      },
+      "changes": {
+        "role": "secondary",
+        "displayName": "changes",
+        "canonical": "oklch(70.5% 0.213 47.604)",
+        "tonalRamp": [
+          "oklch(15% 0.085 47.6)",
+          "oklch(26% 0.149 47.6)",
+          "oklch(37% 0.213 47.6)",
+          "oklch(48% 0.213 47.6)",
+          "oklch(60% 0.213 47.6)",
+          "oklch(72% 0.213 47.6)",
+          "oklch(84% 0.149 47.6)",
+          "oklch(95% 0.085 47.6)"
+        ]
+      },
+      "changes-text": {
+        "role": "secondary",
+        "displayName": "changes-text",
+        "canonical": "oklch(83.7% 0.128 66.29)",
+        "tonalRamp": [
+          "oklch(15% 0.051 66.3)",
+          "oklch(26% 0.090 66.3)",
+          "oklch(37% 0.128 66.3)",
+          "oklch(48% 0.128 66.3)",
+          "oklch(60% 0.128 66.3)",
+          "oklch(72% 0.128 66.3)",
+          "oklch(84% 0.090 66.3)",
+          "oklch(95% 0.051 66.3)"
+        ]
+      },
+      "changes-text-light": {
+        "role": "secondary",
+        "displayName": "changes-text-light",
+        "canonical": "oklch(55.3% 0.195 38.402)",
+        "tonalRamp": [
+          "oklch(15% 0.078 38.4)",
+          "oklch(26% 0.136 38.4)",
+          "oklch(37% 0.195 38.4)",
+          "oklch(48% 0.195 38.4)",
+          "oklch(60% 0.195 38.4)",
+          "oklch(72% 0.195 38.4)",
+          "oklch(84% 0.136 38.4)",
+          "oklch(95% 0.078 38.4)"
+        ]
+      },
+      "done": {
+        "role": "secondary",
+        "displayName": "done",
+        "canonical": "oklch(69.6% 0.17 162.48)",
+        "tonalRamp": [
+          "oklch(15% 0.068 162.5)",
+          "oklch(26% 0.119 162.5)",
+          "oklch(37% 0.170 162.5)",
+          "oklch(48% 0.170 162.5)",
+          "oklch(60% 0.170 162.5)",
+          "oklch(72% 0.170 162.5)",
+          "oklch(84% 0.119 162.5)",
+          "oklch(95% 0.068 162.5)"
+        ]
+      },
+      "done-text": {
+        "role": "secondary",
+        "displayName": "done-text",
+        "canonical": "oklch(84.5% 0.143 164.978)",
+        "tonalRamp": [
+          "oklch(15% 0.057 165.0)",
+          "oklch(26% 0.100 165.0)",
+          "oklch(37% 0.143 165.0)",
+          "oklch(48% 0.143 165.0)",
+          "oklch(60% 0.143 165.0)",
+          "oklch(72% 0.143 165.0)",
+          "oklch(84% 0.100 165.0)",
+          "oklch(95% 0.057 165.0)"
+        ]
+      },
+      "done-text-light": {
+        "role": "secondary",
+        "displayName": "done-text-light",
+        "canonical": "oklch(50.8% 0.118 165.612)",
+        "tonalRamp": [
+          "oklch(15% 0.047 165.6)",
+          "oklch(26% 0.083 165.6)",
+          "oklch(37% 0.118 165.6)",
+          "oklch(48% 0.118 165.6)",
+          "oklch(60% 0.118 165.6)",
+          "oklch(72% 0.118 165.6)",
+          "oklch(84% 0.083 165.6)",
+          "oklch(95% 0.047 165.6)"
+        ]
+      },
+      "danger": {
+        "role": "secondary",
+        "displayName": "danger",
+        "canonical": "oklch(63.7% 0.237 25.331)",
+        "tonalRamp": [
+          "oklch(15% 0.095 25.3)",
+          "oklch(26% 0.166 25.3)",
+          "oklch(37% 0.237 25.3)",
+          "oklch(48% 0.237 25.3)",
+          "oklch(60% 0.237 25.3)",
+          "oklch(72% 0.237 25.3)",
+          "oklch(84% 0.166 25.3)",
+          "oklch(95% 0.095 25.3)"
+        ]
+      },
+      "danger-text": {
+        "role": "secondary",
+        "displayName": "danger-text",
+        "canonical": "oklch(80.8% 0.114 19.571)",
+        "tonalRamp": [
+          "oklch(15% 0.046 19.6)",
+          "oklch(26% 0.080 19.6)",
+          "oklch(37% 0.114 19.6)",
+          "oklch(48% 0.114 19.6)",
+          "oklch(60% 0.114 19.6)",
+          "oklch(72% 0.114 19.6)",
+          "oklch(84% 0.080 19.6)",
+          "oklch(95% 0.046 19.6)"
+        ]
+      },
+      "danger-text-light": {
+        "role": "secondary",
+        "displayName": "danger-text-light",
+        "canonical": "oklch(50.5% 0.213 27.518)",
+        "tonalRamp": [
+          "oklch(15% 0.085 27.5)",
+          "oklch(26% 0.149 27.5)",
+          "oklch(37% 0.213 27.5)",
+          "oklch(48% 0.213 27.5)",
+          "oklch(60% 0.213 27.5)",
+          "oklch(72% 0.213 27.5)",
+          "oklch(84% 0.149 27.5)",
+          "oklch(95% 0.085 27.5)"
+        ]
+      },
+      "approve": {
+        "role": "secondary",
+        "displayName": "approve",
+        "canonical": "oklch(59.6% 0.145 163.225)",
+        "tonalRamp": [
+          "oklch(15% 0.058 163.2)",
+          "oklch(26% 0.101 163.2)",
+          "oklch(37% 0.145 163.2)",
+          "oklch(48% 0.145 163.2)",
+          "oklch(60% 0.145 163.2)",
+          "oklch(72% 0.145 163.2)",
+          "oklch(84% 0.101 163.2)",
+          "oklch(95% 0.058 163.2)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "stat": {
+        "displayName": "Stat",
+        "purpose": "Số liệu ở Trang chủ."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Tiêu đề trang."
+      },
+      "dialog-title": {
+        "displayName": "Dialog title",
+        "purpose": "Tiêu đề hộp thoại."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Tiêu đề khu vực."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Nội dung, nút, ô nhập."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Dòng phụ và hạn chót."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Nhãn, thời gian, gợi ý."
+      }
+    },
+    "shadows": [
+      {
+        "name": "overlay",
+        "value": "0 25px 50px -12px rgb(0 0 0 / 0.25)",
+        "purpose": "Menu, hộp thoại và lớp nổi."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Đổi màu và độ mờ."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Nút chính",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Hành động chính của một cụm.",
+      "html": "<button class=\"ds-btn\">Tạo công việc</button>",
+      "css": ".ds-btn { font-family: Inter, ui-sans-serif, system-ui, \"Segoe UI\", Roboto, sans-serif; font-size: 14px; font-weight: 600; background: #4f8dfd; color: #fff; border: 0; border-radius: 8px; padding: 8px 16px; transition: opacity 150ms cubic-bezier(0.4,0,0.2,1); } .ds-btn:hover { opacity: 0.9; } .ds-btn:focus-visible { outline: auto; }"
+    },
+    {
+      "name": "Nút phụ",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Hủy và hành động phụ.",
+      "html": "<button class=\"ds-btn2\">Hủy</button>",
+      "css": ".ds-btn2 { font-family: Inter, ui-sans-serif, system-ui, \"Segoe UI\", Roboto, sans-serif; font-size: 14px; font-weight: 600; background: transparent; color: #c3c8d1; border: 1px solid #2e323b; border-radius: 8px; padding: 8px 16px; transition: background-color 150ms; } .ds-btn2:hover { background: #2a2e36; } .ds-btn2:focus-visible { outline: auto; }"
+    },
+    {
+      "name": "Ô nhập",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Ô nhập chữ trong form.",
+      "html": "<input class=\"ds-input\" placeholder=\"VD: Vẽ sơ đồ use case\">",
+      "css": ".ds-input { font-family: Inter, ui-sans-serif, system-ui, \"Segoe UI\", Roboto, sans-serif; font-size: 14px; background: #23262d; color: #e9ebef; border: 1px solid #2e323b; border-radius: 8px; padding: 8px 12px; outline: none; width: 100%; } .ds-input:focus { border-color: #4f8dfd; box-shadow: 0 0 0 2px rgba(79,141,253,0.3); }"
+    },
+    {
+      "name": "Mục thanh bên",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Mục điều hướng, đang chọn.",
+      "html": "<a class=\"ds-nav\" href=\"#\">Trang chủ</a>",
+      "css": ".ds-nav { font-family: Inter, ui-sans-serif, system-ui, \"Segoe UI\", Roboto, sans-serif; display: block; font-size: 14px; font-weight: 500; color: #e9ebef; background: #2a2e36; border-radius: 8px; padding: 8px 12px; text-decoration: none; } .ds-nav:focus-visible { outline: auto; }"
+    },
+    {
+      "name": "Nhãn trạng thái",
+      "kind": "chip",
+      "refersTo": "status-pill",
+      "description": "Trạng thái Chờ duyệt.",
+      "html": "<span class=\"ds-pill\">Chờ duyệt</span>",
+      "css": ".ds-pill { font-family: Inter, ui-sans-serif, system-ui, \"Segoe UI\", Roboto, sans-serif; display: inline-flex; font-size: 12px; font-weight: 500; border-radius: 9999px; padding: 2px 10px; color: oklch(80.9% 0.105 251.813); background: oklch(62.3% 0.214 259.815 / 0.1); border: 1px solid oklch(62.3% 0.214 259.815 / 0.4); }"
+    },
+    {
+      "name": "Chip lọc",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "Lọc danh sách theo trạng thái.",
+      "html": "<button class=\"ds-chip\">Đang làm <span>1</span></button>",
+      "css": ".ds-chip { font-family: Inter, ui-sans-serif, system-ui, \"Segoe UI\", Roboto, sans-serif; font-size: 12px; font-weight: 500; color: #c3c8d1; background: #1d2026; border: 1px solid #2e323b; border-radius: 8px; padding: 6px 10px; } .ds-chip span { color: #8d93a0; margin-left: 4px; } .ds-chip:hover { background: #2a2e36; } .ds-chip:focus-visible { outline: auto; }"
+    },
+    {
+      "name": "Dòng công việc",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Thành phần đặc trưng của danh sách việc.",
+      "html": "<button class=\"ds-row\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.25\" fill=\"none\" stroke=\"#f0a429\" stroke-width=\"1.5\"/><path d=\"M8 3.5a4.5 4.5 0 0 1 0 9z\" fill=\"#f0a429\"/></svg><span class=\"ds-main\"><b>Viết API tạo nhóm</b><small>Trần Thị Bình · Người duyệt: Nguyễn Văn An</small></span><span class=\"ds-state\">Đang làm</span></button>",
+      "css": ".ds-row { font-family: Inter, ui-sans-serif, system-ui, \"Segoe UI\", Roboto, sans-serif; display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left; background: #1d2026; color: #e9ebef; border: 1px solid #2e323b; border-radius: 12px; padding: 14px 16px; transition: background-color 150ms; } .ds-row:hover, .ds-row:focus-visible { background: #2a2e36; } .ds-main { flex: 1; min-width: 0; } .ds-main b { display: block; font-size: 16px; font-weight: 500; } .ds-main small { display: block; margin-top: 4px; font-size: 13px; color: #8d93a0; } .ds-state { font-size: 12px; font-weight: 500; border-radius: 9999px; padding: 2px 10px; color: oklch(87.9% 0.169 91.605); background: oklch(76.9% 0.188 70.08 / 0.1); border: 1px solid oklch(76.9% 0.188 70.08 / 0.4); }"
+    },
+    {
+      "name": "Thanh phần trăm",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Điểm trong bảng đóng góp.",
+      "html": "<div class=\"ds-meter\"><div class=\"ds-head\"><b>50,0%</b><small>1/2 việc</small></div><div class=\"ds-track\"><div class=\"ds-fill\"></div></div></div>",
+      "css": ".ds-meter { font-family: Inter, ui-sans-serif, system-ui, \"Segoe UI\", Roboto, sans-serif; color: #e9ebef; width: 200px; } .ds-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; } .ds-head small { font-size: 12px; color: #8d93a0; } .ds-track { margin-top: 4px; height: 8px; border-radius: 9999px; background: #2a2e36; overflow: hidden; } .ds-fill { width: 50%; height: 100%; border-radius: 9999px; background: oklch(68.5% 0.169 237.323); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Bàn điều phối nhóm",
+    "overview": "TeamFlow là chỗ cả nhóm nhìn vào để biết việc đang ở đâu và ai cần làm gì tiếp. Trạng thái là nhân vật chính: mỗi công việc là một dòng có biểu tượng, nhãn và hạn chót đọc được mà không cần mở. Khung giữ cố định (thanh trên, thanh bên), nội dung nằm trên các mặt phẳng có viền mảnh.\n\nNút, thẻ và ô nhập **gọn và điềm đạm**: viền 1px, bo góc vừa, phản hồi nhẹ khi rê chuột. Màu chỉ lên tiếng khi mang nghĩa. Chế độ tối là mặc định, chế độ sáng dùng cùng tên màu nên một component chạy được ở cả hai.\n\nBố cục và bảng màu theo bản mẫu là bắt buộc giữ (xem [PRODUCT.md](PRODUCT.md)).",
+    "keyCharacteristics": [
+      "Trạng thái công việc luôn có cả biểu tượng/màu lẫn chữ.",
+      "Mặt phẳng và viền mảnh; bóng chỉ cho lớp nổi.",
+      "Một màu xanh hành động trên nền trung tính.",
+      "Danh sách theo dòng, mật độ vừa, ưu tiên màn hình máy tính.",
+      "Chuyển động tối thiểu: chỉ đổi màu và độ mờ."
+    ],
+    "rules": [
+      {
+        "name": "The Action Blue Rule",
+        "body": "Xanh hành động chỉ dành cho thứ bấm được, đang chọn, hoặc liên quan đến người đang xem. Code hiện có vài chỗ nằm ngoài quy tắc (logo, thanh \"Điểm tổng\", tin bot, hộp công thức điểm, số thứ tự ba bước ở trang trống, tên người được nhắc trong tin nhắn); giữ nguyên, không thêm chỗ mới.",
+        "section": "colors"
+      },
+      {
+        "name": "The Color Plus Words Rule",
+        "body": "Không dùng màu làm tín hiệu duy nhất: trạng thái và cảnh báo hạn luôn kèm chữ.",
+        "section": "colors"
+      },
+      {
+        "name": "The Projector Rule",
+        "body": "Nội dung cần đọc không nhỏ hơn 12px. Cỡ 10-11px hiện chỉ xuất hiện ở số đếm, phím tắt, logo, chữ cái ảnh đại diện và tiêu đề nhóm tìm kiếm; không mở rộng thêm.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Surface Rule",
+        "body": "Thẻ mới chỉ dùng viền, không thêm bóng. Bóng rất nhẹ ở thẻ đăng nhập, khung chat, tab đăng nhập và thẻ công việc trong chat khi rê chuột là ngoại lệ có sẵn, không phải mẫu để chép.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** dùng token chung (`bg-panel`, `text-fg`, `border-line`) để component tự đúng ở cả hai chế độ.",
+      "**Do** kiểm tra mọi thay đổi ở cả nền tối và nền sáng.",
+      "**Do** kèm chữ cho mọi màu trạng thái và cảnh báo.",
+      "**Do** giữ chuyển động ở mức đổi màu hoặc độ mờ, khoảng 150ms.",
+      "**Do** giữ nội dung cần đọc từ 12px trở lên; thông tin quan trọng dùng `fg` hoặc `fg-2`."
+    ],
+    "donts": [
+      "**Don't** thêm màu mè trang trí: gradient, nền nhiều màu, màu không mang nghĩa trạng thái hay hành động.",
+      "**Don't** thêm hiệu ứng chuyển động phô: animation dài, phần tử bay nhảy làm chậm thao tác.",
+      "**Don't** dùng chữ quá nhỏ hoặc mờ; bản demo phải đọc được trên máy chiếu.",
+      "**Don't** thêm bóng cho thẻ mới.",
+      "**Don't** làm lại bố cục hay bảng màu của bản mẫu; chỉ tinh chỉnh."
+    ]
+  }
+}
