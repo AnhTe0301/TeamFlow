@@ -37,6 +37,7 @@ export function createFakeSupabase(seed = {}) {
     eq(col, val) { this.filters.push([col, val]); return this; }
     gt(col, val) { this.gtFilters = [...(this.gtFilters ?? []), [col, val]]; return this; }
     limit(n) { this.limitN = n; return this; }
+    range(from, to) { this.rangeAB = [from, to]; return this; }
     in(col, vals) { this.inFilters = [...(this.inFilters ?? []), [col, vals]]; return this; }
     order(col, { ascending = true } = {}) { this.orderBy = [col, ascending]; return this; }
     maybeSingle() { return this.exec('maybe'); }
@@ -103,6 +104,7 @@ export function createFakeSupabase(seed = {}) {
         });
       }
       if (this.limitN !== undefined) result = result.slice(0, this.limitN);
+      if (this.rangeAB) result = result.slice(this.rangeAB[0], this.rangeAB[1] + 1);
       const data = result.map((r) => this.shape(r));
       if (kind === 'many') return { data, error: null };
       if (kind === 'maybe') return { data: data[0] ?? null, error: null };
