@@ -6,6 +6,10 @@ import { buildMessage, byId, uniq } from './shapes.js';
 
 export const PAGE_SIZE = 50;
 
+// Mỗi lần đăng ký dùng một kênh riêng: Supabase trả lại kênh CŨ nếu trùng tên, và gắn thêm
+// .on() vào kênh đã subscribe sẽ báo lỗi (trang có thể nghe cùng một nhóm ở nhiều chỗ).
+let channelSeq = 0;
+
 // Ghép messages + sender + linked_task thành shape `message`.
 async function attachDetails(rows) {
   if (rows.length === 0) return [];
@@ -43,25 +47,37 @@ export async function sendMessage(body) {
 }
 
 // Nghe tin mới của nhóm. Sự kiện Realtime chỉ có cột thô → đọc lại tin kèm sender + linked_task rồi gọi onMessage.
-// Trả về hàm hủy đăng ký.
+// Chỉ đăng ký khi ĐÃ ĐĂNG NHẬP (chưa đăng nhập thì Realtime từ chối vì RLS, bản demo cũng không cần).
+// Trả về hàm hủy đăng ký (gọi trước khi kịp đăng ký xong vẫn an toàn).
 export function subscribeMessages(projectId, onMessage) {
   if (!supabase) return () => {};
-  const channel = supabase
-    .channel(`messages:${projectId}`)
-    .on(
-      'postgres_changes',
-      { event: 'INSERT', schema: 'public', table: 'messages', filter: `project_id=eq.${projectId}` },
-      async (payload) => {
-        try {
-          const message = await getMessage(payload.new.id);
-          if (message) onMessage(message);
-        } catch {
-          // lỗi đọc lại 1 tin: bỏ qua, lần tải sau sẽ có
-        }
-      },
-    )
-    .subscribe();
+  let channel = null;
+  let cancelled = false;
+
+  liveSession().then((session) => {
+    if (cancelled || !session) return;
+    channelSeq += 1;
+    channel = supabase
+      .channel(`messages:${projectId}:${channelSeq}`)
+      .on(
+        'postgres_changes',
+        { event: 'INSERT', schema: 'public', table: 'messages', filter: `project_id=eq.${projectId}` },
+        async (payload) => {
+          try {
+            const message = await getMessage(payload.new.id);
+            if (message) onMessage(message);
+          } catch {
+            // lỗi đọc lại 1 tin: bỏ qua, lần tải sau sẽ có
+          }
+        },
+      )
+      .subscribe();
+  }).catch(() => {
+    // không đăng ký được Realtime thì vẫn dùng được chat, chỉ không tự cập nhật
+  });
+
   return () => {
-    supabase.removeChannel(channel);
+    cancelled = true;
+    if (channel) supabase.removeChannel(channel);
   };
 }

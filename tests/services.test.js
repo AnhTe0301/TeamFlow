@@ -150,6 +150,7 @@ describe('authService', () => {
     expect(auth.mapAuthError({ code: 'user_already_exists' })).toBe('email_taken');
     expect(auth.mapAuthError({ message: 'User already registered' })).toBe('email_taken');
     expect(auth.mapAuthError({ code: 'weak_password' })).toBe('invalid_input');
+    expect(auth.mapAuthError({ code: 'email_provider_disabled' })).toBe('signup_disabled');
     expect(auth.mapAuthError({ message: 'something else' })).toBe('server_error');
   });
 
@@ -300,6 +301,7 @@ describe('chatService (đã đăng nhập)', () => {
     addMessages(1);
     const received = [];
     const off = chatSvc.subscribeMessages(P1, (m) => received.push(m));
+    await new Promise((r) => setTimeout(r, 0)); // chờ kiểm tra phiên đăng nhập
     const ch = client.channel.mock.results[0].value;
     expect(ch.filter).toEqual({ event: 'INSERT', schema: 'public', table: 'messages', filter: `project_id=eq.${P1}` });
 
@@ -309,6 +311,32 @@ describe('chatService (đã đăng nhập)', () => {
 
     off();
     expect(removedChannels).toEqual([ch]);
+  });
+
+  it('nghe cùng một nhóm ở nhiều chỗ → mỗi lần một kênh riêng (không trùng tên)', async () => {
+    loginAs(AN);
+    chatSvc.subscribeMessages(P1, () => {});
+    chatSvc.subscribeMessages(P1, () => {});
+    await new Promise((r) => setTimeout(r, 0));
+    const names = client.channel.mock.calls.map(([name]) => name);
+    expect(names).toHaveLength(2);
+    expect(new Set(names).size).toBe(2);
+    expect(names.every((n) => n.startsWith(`messages:${P1}:`))).toBe(true);
+  });
+
+  it('chưa đăng nhập: không đăng ký Realtime', async () => {
+    const off = chatSvc.subscribeMessages(P1, () => {});
+    await new Promise((r) => setTimeout(r, 0));
+    expect(client.channel).not.toHaveBeenCalled();
+    off();
+  });
+
+  it('hủy trước khi kịp đăng ký xong → không đăng ký nữa', async () => {
+    loginAs(AN);
+    const off = chatSvc.subscribeMessages(P1, () => {});
+    off();
+    await new Promise((r) => setTimeout(r, 0));
+    expect(client.channel).not.toHaveBeenCalled();
   });
 
   it('chưa cấu hình Supabase: subscribeMessages trả hàm rỗng', () => {

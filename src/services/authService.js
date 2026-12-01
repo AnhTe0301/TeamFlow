@@ -12,6 +12,7 @@ export function mapAuthError(error) {
   if (code === 'invalid_credentials' || msg.includes('invalid login credentials')) return 'invalid_credentials';
   if (code === 'email_not_confirmed' || msg.includes('email not confirmed')) return 'email_not_confirmed';
   if (code === 'user_already_exists' || code === 'email_exists' || msg.includes('already registered')) return 'email_taken';
+  if (code === 'email_provider_disabled' || code === 'signup_disabled') return 'signup_disabled';
   if (code === 'weak_password' || code === 'validation_failed' || code === 'email_address_invalid' ||
       msg.includes('password should be') || msg.includes('invalid email')) return 'invalid_input';
   return 'server_error';
