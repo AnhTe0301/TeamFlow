@@ -1,7 +1,9 @@
 'use client';
 // [Thành viên 2] Khung cửa sổ nổi (modal) dùng chung: nền mờ, bấm ra ngoài hoặc phím Esc để đóng.
 // Trên điện thoại trượt lên từ dưới. Dùng cho Chi tiết công việc, Tạo công việc, Tạo nhóm.
-import { useEffect, useRef } from 'react';
+// Vẽ thẳng vào <body> (createPortal) để không bị thanh trên cùng / sidebar / khung chat "nhốt" hoặc che.
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useT } from '@/lib/i18n';
 import { IconClose } from './Icons';
 
@@ -9,6 +11,9 @@ export default function Modal({ open, onClose, title, children, size = 'lg' }) {
   const { t } = useT();
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
+  const [mounted, setMounted] = useState(false); // chỉ vẽ sau khi trang đã chạy trên trình duyệt
+
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     if (!open) return;
@@ -22,12 +27,12 @@ export default function Modal({ open, onClose, title, children, size = 'lg' }) {
     };
   }, [open]);
 
-  if (!open) return null;
+  if (!open || !mounted) return null;
 
   const width = size === 'md' ? 'sm:max-w-lg' : 'sm:max-w-2xl';
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-[2px] sm:items-center sm:p-4" onMouseDown={onClose}>
+  return createPortal(
+    <div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/60 backdrop-blur-[2px] sm:items-center sm:p-4" onMouseDown={onClose}>
       <div
         role="dialog"
         aria-modal="true"
@@ -48,6 +53,7 @@ export default function Modal({ open, onClose, title, children, size = 'lg' }) {
         </div>
         <div className="overflow-y-auto px-5 py-4">{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
