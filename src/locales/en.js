@@ -233,5 +233,11 @@ export default {
   'workspace.tab_scores': 'Scores',
   'workspace.tab_members': 'Members',
   'workspace.role_hint': 'You are the Leader: choose who is a Reviewer. Reviewers can review members\' tasks.',
+  'workspace.danger_title': 'Delete group',
+  'workspace.danger_hint': 'Permanently delete this group with all its tasks, messages and attachments. This cannot be undone.',
+  'workspace.delete_button': 'Delete group',
+  'workspace.delete_confirm_title': 'Delete group "{name}"?',
+  'workspace.delete_confirm_label': 'Type the group name to confirm',
+  'workspace.delete_confirm_button': 'Delete permanently',
   'create.project': 'Group',
 };
