@@ -1,17 +1,35 @@
 'use client';
-// [Thành viên 2] Nút VI / EN (SPEC 7.1).
+// [Thành viên 2] Nút chuyển ngôn ngữ VI / EN (SPEC 7.1).
+// Ngôn ngữ được lưu vào localStorage bởi setLang() trong src/lib/i18n.js.
 import { useT } from '@/lib/i18n';
 
+const LANGS = ['vi', 'en'];
+
 export default function LanguageSwitch() {
-  const { lang, setLang } = useT();
+  const { t, lang, setLang } = useT();
+
   return (
-    <div className="flex overflow-hidden rounded border text-xs">
-      {['vi', 'en'].map((l) => (
-        <button key={l} onClick={() => setLang(l)}
-          className={`px-2 py-1 ${lang === l ? 'bg-indigo-600 text-white' : 'bg-white'}`}>
-          {l.toUpperCase()}
-        </button>
-      ))}
+    <div
+      role="group"
+      aria-label={t('nav.language')}
+      className="inline-flex shrink-0 rounded-lg border bg-slate-100 p-0.5 text-xs font-semibold"
+    >
+      {LANGS.map((l) => {
+        const active = lang === l;
+        return (
+          <button
+            key={l}
+            type="button"
+            onClick={() => setLang(l)}
+            aria-pressed={active}
+            className={`rounded-md px-2.5 py-1 transition-colors ${
+              active ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+            }`}
+          >
+            {l.toUpperCase()}
+          </button>
+        );
+      })}
     </div>
   );
 }
