@@ -46,3 +46,8 @@ export async function joinProject(inviteCode) {
 export async function changeRole(projectId, userId, role) {
   return callApi('PATCH', '/api/projects/role', { project_id: projectId, user_id: userId, role });
 }
+
+// DELETE /api/projects { project_id } → { deleted: true }. Chỉ trưởng nhóm.
+export async function deleteProject(projectId) {
+  return callApi('DELETE', '/api/projects', { project_id: projectId });
+}

@@ -8,7 +8,7 @@ vi.mock('../src/lib/supabaseAdmin.js', () => ({
   get supabaseAdmin() { return fake; },
 }));
 
-const { POST: createProject } = await import('../src/app/api/projects/route.js');
+const { POST: createProject, DELETE: deleteProject } = await import('../src/app/api/projects/route.js');
 const { POST: joinProject } = await import('../src/app/api/projects/join/route.js');
 const { PATCH: changeRole } = await import('../src/app/api/projects/role/route.js');
 const {
@@ -221,5 +221,61 @@ describe('PATCH /api/projects/role (đổi role)', () => {
   it('project_id sai dạng → 400', async () => {
     const res = await changeRole(req(AN, { project_id: 'abc', user_id: BINH, role: 'reviewer' }));
     expect(res.status).toBe(400);
+  });
+});
+
+// ---------------------------------------------------------------------------
+describe('DELETE /api/projects (xóa nhóm)', () => {
+  const del = async (userId, body) => {
+    const res = await deleteProject(apiRequest('DELETE', { userId, body }));
+    return { status: res.status, body: await res.json() };
+  };
+
+  it('trưởng nhóm xóa được → 200, nhóm biến mất', async () => {
+    const r = await del(AN, { project_id: P1 });
+    expect(r).toEqual({ status: 200, body: { deleted: true } });
+    expect(fake.db.projects.some((p) => p.id === P1)).toBe(false);
+  });
+
+  it('dọn file trong Storage của nhóm', async () => {
+    const removed = [];
+    let listed = false;
+    fake.storage = {
+      from: () => ({
+        list: async (prefix) => {
+          if (listed) return { data: [], error: null };
+          listed = true;
+          return { data: [{ name: 'a-1.pdf' }, { name: 'b-2.png' }], error: null };
+        },
+        remove: async (paths) => { removed.push(...paths); return { error: null }; },
+      }),
+    };
+    await del(AN, { project_id: P1 });
+    expect(removed).toEqual([`${P1}/a-1.pdf`, `${P1}/b-2.png`]);
+  });
+
+  it('dọn file lỗi vẫn xóa nhóm thành công', async () => {
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    fake.storage = { from: () => { throw new Error('storage down'); } };
+    expect((await del(AN, { project_id: P1 })).status).toBe(200);
+    spy.mockRestore();
+  });
+
+  it('thành viên thường / người duyệt → 403', async () => {
+    expect((await del(BINH, { project_id: P1 })).body).toEqual({ error: 'forbidden' });
+    expect(fake.db.projects.some((p) => p.id === P1)).toBe(true);
+  });
+
+  it('không thuộc nhóm → 403', async () => {
+    expect((await del(CHI, { project_id: P1 })).status).toBe(403);
+  });
+
+  it('thiếu project_id → 400; sai dạng → 400', async () => {
+    expect((await del(AN, {})).status).toBe(400);
+    expect((await del(AN, { project_id: 'abc' })).status).toBe(400);
+  });
+
+  it('chưa đăng nhập → 401', async () => {
+    expect((await del(undefined, { project_id: P1 })).status).toBe(401);
   });
 });

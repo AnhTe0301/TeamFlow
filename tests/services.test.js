@@ -224,11 +224,13 @@ describe('projectService (đã đăng nhập)', () => {
     await projectSvc.createProject('Nhóm mới');
     await projectSvc.joinProject('TF-1234');
     await projectSvc.changeRole(P1, CHI, 'reviewer');
+    await projectSvc.deleteProject(P1);
     const calls = fetchMock.mock.calls.map(([url, init]) => [url, init.method, JSON.parse(init.body)]);
     expect(calls).toEqual([
       ['/api/projects', 'POST', { name: 'Nhóm mới' }],
       ['/api/projects/join', 'POST', { invite_code: 'TF-1234' }],
       ['/api/projects/role', 'PATCH', { project_id: P1, user_id: CHI, role: 'reviewer' }],
+      ['/api/projects', 'DELETE', { project_id: P1 }],
     ]);
   });
 });
