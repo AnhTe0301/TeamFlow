@@ -10,8 +10,8 @@ import { getFileUrl } from '@/lib/storage';
 import Avatar from './Avatar';
 
 const PREFIXES = {
-  '[RESET_SUBMIT]': { key: 'tag.reset_submit', style: 'bg-red-100 text-red-700' },
-  '[AUTO_APPROVE]': { key: 'tag.auto_approve', style: 'bg-slate-200 text-slate-700' },
+  '[RESET_SUBMIT]': { key: 'tag.reset_submit', style: 'bg-red-500/15 text-red-700 dark:text-red-300' },
+  '[AUTO_APPROVE]': { key: 'tag.auto_approve', style: 'bg-panel-2 text-fg-2' },
 };
 
 const DOT = {
@@ -19,7 +19,7 @@ const DOT = {
   submit: 'bg-violet-500',
   approve: 'bg-emerald-500',
   request_changes: 'bg-orange-500',
-  edit: 'bg-slate-400',
+  edit: 'bg-muted',
 };
 
 // Tách tiền tố đặc biệt ra khỏi nội dung
@@ -54,7 +54,7 @@ function Attachment({ url }) {
 
   if (isLink) {
     return (
-      <a href={url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex max-w-full items-center gap-1 truncate text-xs font-medium text-indigo-600 hover:underline">
+      <a href={url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex max-w-full items-center gap-1 truncate text-xs font-medium text-accent hover:underline">
         🔗 {t('detail.open_link')}
       </a>
     );
@@ -72,10 +72,10 @@ function Attachment({ url }) {
 
   return (
     <span className="mt-1 inline-flex flex-wrap items-center gap-2">
-      <button type="button" onClick={open} className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:underline">
+      <button type="button" onClick={open} className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline">
         📎 {fileNameFromPath(url)}
       </button>
-      {error && <span className="text-xs text-red-600">{t('detail.file_error')}</span>}
+      {error && <span className="text-xs text-red-600 dark:text-red-400">{t('detail.file_error')}</span>}
     </span>
   );
 }
@@ -84,11 +84,11 @@ export default function TaskTimeline({ updates = [] }) {
   const { t, lang, formatDate } = useT();
 
   if (updates.length === 0) {
-    return <p className="text-sm text-slate-500">{t('detail.no_updates')}</p>;
+    return <p className="text-sm text-muted">{t('detail.no_updates')}</p>;
   }
 
   return (
-    <ol className="relative space-y-4 border-l-2 border-slate-100 pl-5">
+    <ol className="relative space-y-4 border-l-2 border-line pl-5">
       {updates.map((u) => {
         const { tag, text } = splitPrefix(u.content);
         const name = u.user?.full_name ?? t('detail.system');
@@ -101,15 +101,15 @@ export default function TaskTimeline({ updates = [] }) {
 
         return (
           <li key={u.id} className="relative">
-            <span className={`absolute -left-[27px] top-1.5 h-3 w-3 rounded-full ring-4 ring-white ${DOT[u.action_type] ?? 'bg-slate-400'}`} />
+            <span className={`absolute -left-[27px] top-1.5 h-3 w-3 rounded-full ring-4 ring-panel ${DOT[u.action_type] ?? 'bg-muted'}`} />
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
               {u.user ? <Avatar name={name} size="sm" /> : <span className="text-base leading-none">⚙️</span>}
-              <span className="font-medium text-slate-800">{name}</span>
-              <span className="text-slate-500">· {t('action.' + u.action_type)}</span>
+              <span className="font-medium text-fg">{name}</span>
+              <span className="text-muted">· {t('action.' + u.action_type)}</span>
               {tag && <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${tag.style}`}>{t(tag.key)}</span>}
             </div>
-            <p className="mt-0.5 text-xs text-slate-400">{formatDate(u.created_at)}</p>
-            {body && <p className="mt-1 whitespace-pre-wrap break-words text-sm text-slate-700">{body}</p>}
+            <p className="mt-0.5 text-xs text-muted">{formatDate(u.created_at)}</p>
+            {body && <p className="mt-1 whitespace-pre-wrap break-words text-sm text-fg-2">{body}</p>}
             {u.attachment_url && <Attachment url={u.attachment_url} />}
           </li>
         );

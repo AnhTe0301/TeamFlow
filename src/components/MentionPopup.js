@@ -18,9 +18,9 @@ export default function MentionPopup({ members, activeIndex, onSelect, onHover }
   const { t } = useT();
 
   return (
-    <div className="absolute bottom-full left-0 z-20 mb-2 w-72 overflow-hidden rounded-xl border bg-white shadow-lg">
+    <div className="absolute bottom-full left-0 z-20 mb-2 w-72 overflow-hidden rounded-xl border bg-panel shadow-lg">
       {members.length === 0 ? (
-        <p className="px-3 py-2 text-sm text-slate-500">{t('chat.no_members')}</p>
+        <p className="px-3 py-2 text-sm text-muted">{t('chat.no_members')}</p>
       ) : (
         <ul role="listbox" className="max-h-56 overflow-y-auto py-1">
           {members.map((m, i) => (
@@ -33,11 +33,11 @@ export default function MentionPopup({ members, activeIndex, onSelect, onHover }
                   onSelect(m);
                 }}
                 onMouseEnter={() => onHover?.(i)}
-                className={`flex w-full items-center gap-2 px-3 py-2 text-left text-sm ${i === activeIndex ? 'bg-indigo-50' : 'hover:bg-slate-50'}`}
+                className={`flex w-full items-center gap-2 px-3 py-2 text-left text-sm ${i === activeIndex ? 'bg-accent-soft' : 'hover:bg-hover'}`}
               >
                 <Avatar name={m.full_name} url={m.avatar_url} size="sm" />
-                <span className="flex-1 truncate font-medium text-slate-800">{m.full_name}</span>
-                <span className="text-xs text-slate-400">{t('role.' + m.role)}</span>
+                <span className="flex-1 truncate font-medium text-fg">{m.full_name}</span>
+                <span className="text-xs text-muted">{t('role.' + m.role)}</span>
               </button>
             </li>
           ))}

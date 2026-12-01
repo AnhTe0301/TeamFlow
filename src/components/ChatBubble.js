@@ -9,7 +9,7 @@ import { useState } from 'react';
 import { useT } from '@/lib/i18n';
 import { getFileUrl } from '@/lib/storage';
 import Avatar from './Avatar';
-import { STATUS_STYLES } from './TaskCard';
+import { StatusPill } from './TaskCard';
 import { fileNameFromPath } from './TaskTimeline';
 
 // Tô đậm các đoạn "@Tên" trùng tên thành viên trong nhóm
@@ -20,7 +20,7 @@ function renderContent(content, members) {
   const parts = content.split(new RegExp(`(@(?:${escaped.join('|')}))`, 'g'));
   return parts.map((part, i) =>
     part.startsWith('@') && names.includes(part.slice(1)) ? (
-      <span key={i} className="rounded bg-indigo-100 px-0.5 font-medium text-indigo-700">
+      <span key={i} className="rounded bg-accent-soft px-0.5 font-medium text-accent">
         {part}
       </span>
     ) : (
@@ -45,12 +45,12 @@ function FileLink({ path }) {
       <button
         type="button"
         onClick={open}
-        className="inline-flex max-w-full items-center gap-2 rounded-lg border bg-white px-3 py-2 text-left text-sm text-slate-700 hover:border-indigo-300"
+        className="inline-flex max-w-full items-center gap-2 rounded-lg border bg-panel px-3 py-2 text-left text-sm text-fg-2 hover:border-accent"
       >
         <span>📎</span>
         <span className="truncate font-medium">{fileNameFromPath(path)}</span>
       </button>
-      {error && <p className="mt-1 text-xs text-red-600">{t('detail.file_error')}</p>}
+      {error && <p className="mt-1 text-xs text-red-600 dark:text-red-400">{t('detail.file_error')}</p>}
     </div>
   );
 }
@@ -61,19 +61,17 @@ function LinkedTaskCard({ task, onOpen }) {
     <button
       type="button"
       onClick={() => onOpen?.(task.id)}
-      className="mt-2 block w-full rounded-lg border border-indigo-200 bg-white p-3 text-left transition hover:border-indigo-400 hover:shadow-sm"
+      className="mt-2 block w-full rounded-lg border border-accent bg-panel p-3 text-left transition hover:border-accent hover:shadow-sm"
     >
       <div className="flex items-start justify-between gap-2">
-        <span className="text-sm font-medium text-slate-900">{task.title}</span>
-        <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${STATUS_STYLES[task.status] ?? ''}`}>
-          {t('status.' + task.status)}
-        </span>
+        <span className="text-sm font-medium text-fg">{task.title}</span>
+        <StatusPill status={task.status} />
       </div>
-      <div className="mt-1 flex items-center justify-between text-xs text-slate-500">
+      <div className="mt-1 flex items-center justify-between text-xs text-muted">
         <span>
           {t('workspace.deadline')}: {formatDate(task.deadline)}
         </span>
-        <span className="font-medium text-indigo-600">{t('chat.open_task')} →</span>
+        <span className="font-medium text-accent">{t('chat.open_task')} →</span>
       </div>
     </button>
   );
@@ -87,11 +85,11 @@ export default function ChatBubble({ message, members = [], myId, replyTo, onRep
   // ----- Tin Bot: ở giữa, nền xanh nhạt -----
   if (isBot) {
     return (
-      <div className="mx-auto w-full max-w-md rounded-xl bg-indigo-50 px-4 py-3 text-sm">
-        <p className="text-xs text-indigo-500">
+      <div className="mx-auto w-full max-w-md rounded-xl bg-accent-soft px-4 py-3 text-sm">
+        <p className="text-xs text-accent">
           🤖 {t('chat.bot')} · {formatDate(message.created_at)}
         </p>
-        <p className="mt-0.5 whitespace-pre-wrap break-words text-slate-800">{message.content}</p>
+        <p className="mt-0.5 whitespace-pre-wrap break-words text-fg">{message.content}</p>
         {message.linked_task && <LinkedTaskCard task={message.linked_task} onOpen={onOpenTask} />}
       </div>
     );
@@ -104,13 +102,13 @@ export default function ChatBubble({ message, members = [], myId, replyTo, onRep
     <div className={`group flex gap-2 ${isMine ? 'flex-row-reverse' : ''}`}>
       {!isMine && <Avatar name={message.sender.full_name} url={message.sender.avatar_url} size="md" className="mt-5" />}
       <div className={`flex min-w-0 max-w-[85%] flex-col ${isMine ? 'items-end' : 'items-start'}`}>
-        <p className="mb-0.5 px-1 text-xs text-slate-500">
+        <p className="mb-0.5 px-1 text-xs text-muted">
           {isMine ? t('chat.you') : message.sender.full_name} · {formatDate(message.created_at)}
         </p>
 
-        <div className={`rounded-2xl px-3.5 py-2 text-sm ${isMine ? 'rounded-tr-sm bg-indigo-600 text-white' : 'rounded-tl-sm border bg-white text-slate-800'}`}>
+        <div className={`rounded-2xl px-3.5 py-2 text-sm ${isMine ? 'rounded-tr-sm bg-accent text-white' : 'rounded-tl-sm border bg-panel text-fg'}`}>
           {message.reply_to_id && (
-            <div className={`mb-1.5 border-l-2 pl-2 text-xs ${isMine ? 'border-indigo-300 text-indigo-100' : 'border-slate-300 text-slate-500'}`}>
+            <div className={`mb-1.5 border-l-2 pl-2 text-xs ${isMine ? 'border-white/40 text-white/80' : 'border-line text-muted'}`}>
               {replyTo ? (
                 <>
                   <span className="font-semibold">{replyTo.sender?.full_name ?? t('chat.bot')}</span>
@@ -122,7 +120,7 @@ export default function ChatBubble({ message, members = [], myId, replyTo, onRep
             </div>
           )}
           {!onlyFile && (
-            <p className={`whitespace-pre-wrap break-words ${isMine ? '[&_span]:bg-indigo-500 [&_span]:text-white' : ''}`}>
+            <p className={`whitespace-pre-wrap break-words ${isMine ? '[&_span]:bg-white/20 [&_span]:text-white' : ''}`}>
               {renderContent(message.content, members)}
             </p>
           )}
@@ -131,12 +129,12 @@ export default function ChatBubble({ message, members = [], myId, replyTo, onRep
         {message.attachment_url && <FileLink path={message.attachment_url} />}
         {message.linked_task && <LinkedTaskCard task={message.linked_task} onOpen={onOpenTask} />}
 
-        <div className="mt-0.5 flex gap-3 px-1 text-xs text-slate-400 opacity-100 transition sm:opacity-0 sm:group-hover:opacity-100 sm:focus-within:opacity-100">
-          <button type="button" onClick={() => onReply?.(message)} className="hover:text-indigo-600">
+        <div className="mt-0.5 flex gap-3 px-1 text-xs text-muted opacity-100 transition sm:opacity-0 sm:group-hover:opacity-100 sm:focus-within:opacity-100">
+          <button type="button" onClick={() => onReply?.(message)} className="hover:text-accent">
             ↩ {t('chat.reply')}
           </button>
           {onCreateTask && (
-            <button type="button" onClick={() => onCreateTask(message)} className="hover:text-indigo-600">
+            <button type="button" onClick={() => onCreateTask(message)} className="hover:text-accent">
               ＋ {t('action.create_task')}
             </button>
           )}

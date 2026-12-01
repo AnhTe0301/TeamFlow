@@ -1,271 +1,277 @@
 'use client';
-// [Thành viên 2] Bảng điều khiển (SPEC 2.8, 8.2):
-//  1) Nhóm của tôi: tên nhóm, vai trò, mã mời (bấm để chép), thành viên, nút mở nhóm.
-//  2) Bảng điểm đóng góp của nhóm đang chọn: so sánh Tiến độ công việc, Chuyên cần và Điểm tổng
-//     (= 0.8 × tiến độ + 0.2 × chuyên cần), xếp hạng theo Điểm tổng. Chưa có việc → "Chưa có việc".
-// Mọi thành viên đều xem được bảng điểm của cả nhóm. Số liệu lấy từ statsService (đã làm tròn 1 chữ số).
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
+// [Thành viên 2] Trang chủ (bản mẫu giao diện, route /dashboard):
+//  - Lời chào theo buổi (giờ VN), 3 ô số liệu: việc bạn đang làm / việc chờ bạn duyệt / việc quá hạn.
+//  - Việc của bạn + việc chờ bạn duyệt ở MỌI nhóm, xếp theo ngày hạn (Quá hạn, Hôm nay, Ngày mai, Thứ năm 03/12...).
+//  - Hoạt động gần đây: ai cập nhật / gửi duyệt / duyệt / yêu cầu sửa, lúc nào.
+//  - "Xem thử: Đã có việc / Mới bắt đầu" (chỉ khi chạy dữ liệu mẫu) để xem trang khi còn trống.
+// Bảng điểm đóng góp chuyển vào trang nhóm (tab "Bảng điểm").
+import { useMemo, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { useT } from '@/lib/i18n';
-import { useAuth } from '@/lib/auth';
-import { getMyProjects } from '@/services/projectService';
-import { getStats } from '@/services/statsService';
-import { currentUser as demoUser } from '@/data/mockData';
-import Avatar from '@/components/Avatar';
+import { todayVN } from '@/lib/time';
+import { useAppData } from '@/components/AppData';
+import TaskCard, { ProjectDot, deadlineTag } from '@/components/TaskCard';
+import TaskDetailModal, { getTaskActions } from '@/components/TaskDetailModal';
+import Avatar, { givenName } from '@/components/Avatar';
+import Modal from '@/components/Modal';
+import { CreateProjectForm } from '@/components/Sidebar';
+
+const VN_OFFSET = 7 * 60 * 60 * 1000;
+const ymdVN = (iso) => new Date(new Date(iso).getTime() + VN_OFFSET).toISOString().slice(0, 10);
+const hmVN = (iso) => new Date(new Date(iso).getTime() + VN_OFFSET).toISOString().slice(11, 16);
+const dayDiff = (a, b) => Math.round((Date.parse(a) - Date.parse(b)) / 86400000); // 'YYYY-MM-DD'
+const ddmm = (ymd) => `${ymd.slice(8, 10)}/${ymd.slice(5, 7)}`;
 
 export default function DashboardView() {
-  const { t } = useT();
-  const { user } = useAuth();
-  const myId = user?.id ?? demoUser.id; // chưa đăng nhập thật → dữ liệu mẫu, xem với tư cách An
-  const [projects, setProjects] = useState(null); // null = đang tải
-  const [selectedId, setSelectedId] = useState('');
-  const [stats, setStats] = useState(null);
+  const { t, lang } = useT();
+  const app = useAppData();
+  const { loading, projects, projectById, tasks, myId, me, isDemo, colorOf, roleIn, upsertTask } = app;
+  const [preview, setPreview] = useState('full'); // 'full' | 'empty' (chỉ dữ liệu mẫu)
+  const [openTaskId, setOpenTaskId] = useState(null);
 
-  useEffect(() => {
-    getMyProjects().then((list) => {
-      setProjects(list);
-      if (list[0]) setSelectedId(list[0].id);
-    });
-  }, []);
+  const today = todayVN();
 
-  useEffect(() => {
-    if (!selectedId) return;
-    let alive = true;
-    setStats(null);
-    getStats(selectedId).then((rows) => alive && setStats(rows));
-    return () => {
-      alive = false;
+  // ---- Việc của tôi + việc chờ tôi duyệt ----
+  const { items, doingCount, reviewCount, overdueCount } = useMemo(() => {
+    const out = [];
+    for (const task of tasks) {
+      const project = projectById[task.project_id];
+      if (!project) continue;
+      const can = getTaskActions(task, project, myId, roleIn(task.project_id));
+      if (task.assignee_id === myId && task.status !== 'done') out.push({ task, kind: 'mine' });
+      else if (can.review) out.push({ task, kind: 'review' });
+    }
+    out.sort((a, b) => a.task.deadline.localeCompare(b.task.deadline));
+    return {
+      items: out,
+      doingCount: out.filter((x) => x.kind === 'mine').length,
+      reviewCount: out.filter((x) => x.kind === 'review').length,
+      overdueCount: out.filter((x) => x.kind === 'mine' && !x.task.submitted_at && deadlineTag(x.task)?.type === 'overdue').length,
     };
-  }, [selectedId]);
+  }, [tasks, projectById, myId, roleIn]);
 
-  if (projects === null) {
-    return <p className="py-16 text-center text-sm text-slate-500">{t('dashboard.loading')}</p>;
-  }
+  // ---- Nhóm theo ngày hạn ----
+  const groups = useMemo(() => {
+    const map = new Map();
+    for (const it of items) {
+      const day = ymdVN(it.task.deadline);
+      const key = day < today ? 'overdue' : day;
+      if (!map.has(key)) map.set(key, []);
+      map.get(key).push(it);
+    }
+    return [...map.entries()];
+  }, [items, today]);
+
+  const dayLabel = (key) => {
+    if (key === 'overdue') return { title: t('deadline.overdue'), sub: '' };
+    const diff = dayDiff(key, today);
+    if (diff === 0) return { title: t('home.today'), sub: ddmm(key) };
+    if (diff === 1) return { title: t('home.tomorrow'), sub: ddmm(key) };
+    const weekday = new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'vi-VN', { weekday: 'long', timeZone: 'UTC' }).format(new Date(key));
+    return { title: weekday.charAt(0).toUpperCase() + weekday.slice(1), sub: ddmm(key) };
+  };
+
+  // ---- Hoạt động gần đây ----
+  const activity = useMemo(
+    () =>
+      tasks
+        .flatMap((task) => (task.updates ?? []).map((u) => ({ ...u, task })))
+        .sort((a, b) => b.created_at.localeCompare(a.created_at))
+        .slice(0, 6),
+    [tasks]
+  );
+
+  const timeLabel = (iso) => {
+    const diff = dayDiff(today, ymdVN(iso));
+    const day = diff === 0 ? t('home.today') : diff === 1 ? t('home.yesterday') : ddmm(ymdVN(iso));
+    return `${day} · ${hmVN(iso)}`;
+  };
+
+  // ---- Lời chào theo giờ VN ----
+  const hour = Number(hmVN(new Date().toISOString()).slice(0, 2));
+  const greetKey = hour < 11 ? 'home.greet_morning' : hour < 13 ? 'home.greet_noon' : hour < 18 ? 'home.greet_afternoon' : 'home.greet_evening';
+  const name = givenName(me?.full_name ?? '');
+
+  if (loading) return <p className="py-16 text-center text-sm text-muted">{t('dashboard.loading')}</p>;
+
+  const showEmpty = projects.length === 0 || (isDemo && preview === 'empty');
+  const openItem = items.find((x) => x.task.id === openTaskId) ?? null;
+  const openTask = openItem?.task ?? tasks.find((x) => x.id === openTaskId) ?? null;
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">{t('nav.dashboard')}</h1>
-          <p className="text-sm text-slate-500">{t('dashboard.subtitle')}</p>
-        </div>
-        <Link href="/login" className="rounded-lg border bg-white px-3 py-2 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50">
-          ＋ {t('dashboard.add_project')}
-        </Link>
-      </div>
-
-      {/* ---------- Nhóm của tôi ---------- */}
-      <section className="space-y-3">
-        <h2 className="font-semibold text-slate-900">{t('dashboard.my_projects')}</h2>
-        {projects.length === 0 ? (
-          <div className="rounded-xl border border-dashed bg-white p-8 text-center">
-            <p className="text-sm text-slate-500">{t('dashboard.no_projects')}</p>
-            <Link href="/login" className="mt-3 inline-block text-sm font-semibold text-indigo-600 hover:underline">
-              {t('dashboard.add_project')} →
-            </Link>
-          </div>
-        ) : (
-          <div className="grid gap-3 sm:grid-cols-2">
-            {projects.map((p) => (
-              <ProjectCard key={p.id} project={p} />
+    <div className="mx-auto max-w-6xl space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold text-fg">{t(greetKey, { name: name || '' }).replace(/,\s*!/, '!')}</h1>
+        {isDemo && (
+          <div className="flex items-center gap-2 text-sm text-muted">
+            {t('home.preview')}
+            {['full', 'empty'].map((v) => (
+              <button
+                key={v}
+                type="button"
+                onClick={() => setPreview(v)}
+                aria-pressed={preview === v}
+                className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
+                  preview === v ? 'border-accent bg-accent-soft text-fg' : 'text-fg-2 hover:bg-hover'
+                }`}
+              >
+                {t(v === 'full' ? 'home.preview_full' : 'home.preview_empty')}
+              </button>
             ))}
           </div>
         )}
-      </section>
+      </div>
 
-      {/* ---------- Bảng điểm ---------- */}
-      {projects.length > 0 && (
-        <section className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-semibold text-slate-900">{t('dashboard.scoreboard')}</h2>
-            {projects.length > 1 && (
-              <label className="flex items-center gap-2 text-sm text-slate-600">
-                {t('dashboard.choose_project')}
-                <select className="rounded-lg border bg-white px-2 py-1.5 text-sm" value={selectedId} onChange={(e) => setSelectedId(e.target.value)}>
-                  {projects.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
+      {showEmpty ? (
+        <EmptyHome />
+      ) : (
+        <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
+          <div className="min-w-0 space-y-6">
+            <div className="grid grid-cols-3 gap-3 sm:gap-4">
+              <StatCard value={doingCount} label={t('home.stat_doing')} />
+              <StatCard value={reviewCount} label={t('home.stat_review')} />
+              <StatCard value={overdueCount} label={t('home.stat_overdue')} danger={overdueCount > 0} />
+            </div>
+
+            {groups.length === 0 ? (
+              <div className="rounded-xl border border-dashed bg-panel p-10 text-center">
+                <p className="text-3xl">🎉</p>
+                <p className="mt-2 font-medium text-fg">{t('home.all_clear')}</p>
+                <p className="mt-1 text-sm text-muted">{t('home.all_clear_hint')}</p>
+              </div>
+            ) : (
+              groups.map(([key, list]) => {
+                const label = dayLabel(key);
+                return (
+                  <section key={key} className="space-y-2.5">
+                    <h2 className="flex items-baseline gap-2">
+                      <span className={`font-semibold ${key === 'overdue' ? 'text-red-600 dark:text-red-400' : 'text-fg'}`}>{label.title}</span>
+                      {label.sub && <span className="text-sm text-muted">{label.sub}</span>}
+                    </h2>
+                    <div className="divide-y overflow-hidden rounded-xl border bg-panel">
+                      {list.map(({ task, kind }) => {
+                        const submitter = [...(task.updates ?? [])].reverse().find((u) => u.action_type === 'submit')?.user?.full_name ?? task.assignee.full_name;
+                        return (
+                          <TaskCard
+                            key={task.id}
+                            task={task}
+                            onClick={() => setOpenTaskId(task.id)}
+                            tags={[kind === 'mine' ? { label: t('home.tag_mine'), tone: 'neutral' } : { label: t('home.tag_review'), tone: 'accent' }]}
+                            subtitle={
+                              <>
+                                <ProjectDot color={colorOf(task.project_id)} />
+                                <span className="truncate">{projectById[task.project_id]?.name}</span>
+                                <span aria-hidden="true">·</span>
+                                <span>{kind === 'mine' ? t('home.you_do') : t('home.sent_by', { name: givenName(submitter) })}</span>
+                              </>
+                            }
+                          />
+                        );
+                      })}
+                    </div>
+                  </section>
+                );
+              })
             )}
+            {groups.length > 0 && <p className="pt-2 text-center text-sm text-muted">{t('home.no_more')}</p>}
           </div>
-          <p className="rounded-lg bg-indigo-50 px-3 py-2 text-xs text-indigo-800">ℹ️ {t('dashboard.formula')}</p>
-          <Scoreboard stats={stats} myId={myId} />
-        </section>
+
+          <aside className="h-fit rounded-xl border bg-panel p-5 xl:sticky xl:top-20">
+            <h2 className="mb-4 font-semibold text-fg">{t('home.activity')}</h2>
+            {activity.length === 0 ? (
+              <p className="text-sm text-muted">{t('detail.no_updates')}</p>
+            ) : (
+              <ul className="space-y-4">
+                {activity.map((a) => {
+                  const isMe = a.user?.id === myId;
+                  const who = a.user ? (isMe ? t('chat.you') : givenName(a.user.full_name)) : t('detail.system');
+                  return (
+                    <li key={a.id}>
+                      <button type="button" onClick={() => setOpenTaskId(a.task.id)} className="flex w-full gap-3 text-left">
+                        {a.user ? (
+                          <Avatar name={a.user.full_name} size="sm" className="mt-0.5" />
+                        ) : (
+                          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-panel-2 text-xs">⚙️</span>
+                        )}
+                        <span className="min-w-0 text-sm leading-snug">
+                          <span className="font-semibold text-fg">{who}</span>{' '}
+                          <span className="text-fg-2">{t('activity.' + a.action_type)}</span>{' '}
+                          <span className="text-fg hover:underline">{a.task.title}</span>
+                          <span className="mt-0.5 block text-xs text-muted">{timeLabel(a.created_at)}</span>
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </aside>
+        </div>
+      )}
+
+      {openTask && projectById[openTask.project_id] && (
+        <TaskDetailModal
+          task={openTask}
+          project={projectById[openTask.project_id]}
+          myId={myId}
+          myRole={roleIn(openTask.project_id)}
+          onClose={() => setOpenTaskId(null)}
+          onTaskChange={upsertTask}
+        />
       )}
     </div>
   );
 }
 
-// ---------------- Thẻ nhóm ----------------
-function ProjectCard({ project }) {
+function StatCard({ value, label, danger = false }) {
+  return (
+    <div className="rounded-xl border bg-panel px-4 py-4 sm:px-5">
+      <p className={`text-2xl font-bold sm:text-3xl ${danger ? 'text-red-600 dark:text-red-400' : 'text-fg'}`}>{value}</p>
+      <p className="mt-1 text-xs text-muted sm:text-sm">{label}</p>
+    </div>
+  );
+}
+
+// Trang chủ khi chưa có nhóm nào ("Mới bắt đầu")
+function EmptyHome() {
   const { t } = useT();
-  const [copied, setCopied] = useState(false);
-  const shown = project.members.slice(0, 5);
-  const more = project.members.length - shown.length;
-
-  const copyCode = async () => {
-    try {
-      await navigator.clipboard.writeText(project.invite_code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    } catch {
-      // Trình duyệt chặn clipboard → bỏ qua, người dùng vẫn đọc được mã
-    }
-  };
-
+  const router = useRouter();
+  const { reload } = useAppData();
+  const [creating, setCreating] = useState(false);
+  const steps = [
+    { n: 1, title: t('home.step1_title'), text: t('home.step1_text') },
+    { n: 2, title: t('home.step2_title'), text: t('home.step2_text') },
+    { n: 3, title: t('home.step3_title'), text: t('home.step3_text') },
+  ];
   return (
-    <div className="flex flex-col rounded-xl border bg-white p-4 shadow-sm transition hover:border-indigo-300 hover:shadow-md">
-      <div className="flex items-start justify-between gap-2">
-        <Link href={`/project/${project.id}`} className="font-semibold text-slate-900 hover:text-indigo-700">
-          {project.name}
-        </Link>
-        <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">{t('role.' + project.my_role)}</span>
-      </div>
-
-      <div className="mt-2 flex items-center gap-2 text-xs text-slate-500">
-        {t('dashboard.invite_code')}:
-        <button
-          type="button"
-          onClick={copyCode}
-          title={t('dashboard.copy')}
-          className="rounded border border-dashed px-1.5 py-0.5 font-mono font-semibold text-slate-700 hover:border-indigo-400 hover:text-indigo-700"
-        >
-          {project.invite_code}
-        </button>
-        {copied && <span className="text-emerald-600">✓ {t('dashboard.copied')}</span>}
-      </div>
-
-      <div className="mt-4 flex items-center justify-between">
-        <div className="flex items-center">
-          <div className="flex -space-x-2">
-            {shown.map((m) => (
-              <Avatar key={m.user_id} name={m.full_name} url={m.avatar_url} size="md" className="ring-2 ring-white" />
-            ))}
-          </div>
-          <span className="ml-2 text-xs text-slate-500">
-            {more > 0 ? `+${more} · ` : ''}
-            {t('dashboard.members_count', { n: project.members.length })}
-          </span>
-        </div>
-        <Link href={`/project/${project.id}`} className="text-sm font-semibold text-indigo-600 hover:underline">
-          {t('dashboard.open')} →
-        </Link>
-      </div>
-    </div>
-  );
-}
-
-// ---------------- Bảng điểm ----------------
-function Scoreboard({ stats, myId }) {
-  const { t, formatPercent } = useT();
-
-  if (stats === null) return <p className="py-8 text-center text-sm text-slate-500">{t('dashboard.loading')}</p>;
-  if (stats.length === 0) {
-    return <p className="rounded-xl border border-dashed bg-white p-8 text-center text-sm text-slate-500">{t('dashboard.no_stats')}</p>;
-  }
-
-  const rows = [...stats].sort((a, b) => b.total_score - a.total_score);
-
-  const taskCell = (s) =>
-    s.total === 0 ? (
-      <span className="text-sm italic text-slate-400">{t('stats.no_tasks')}</span>
-    ) : (
-      <Meter value={s.task_percent} color="bg-sky-500" label={formatPercent(s.task_percent)} sub={t('dashboard.tasks_done', { done: s.done, total: s.total })} />
-    );
-
-  const attendanceCell = (s) => (
-    <Meter
-      value={s.attendance_percent}
-      color="bg-amber-500"
-      label={formatPercent(s.attendance_percent)}
-      sub={t('dashboard.weeks_present', { present: s.present_weeks, total: s.total_weeks })}
-    />
-  );
-
-  const totalCell = (s) => <Meter value={s.total_score} color="bg-indigo-600" label={formatPercent(s.total_score)} strong />;
-
-  const nameCell = (s, rank) => (
-    <div className="flex items-center gap-3">
-      <span
-        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-          rank === 1 ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'
-        }`}
-      >
-        {rank}
-      </span>
-      <Avatar name={s.full_name} url={s.avatar_url} size="md" />
-      <span className="min-w-0 truncate font-medium text-slate-900">
-        {s.full_name}
-        {s.user_id === myId && <span className="ml-1 text-xs font-normal text-indigo-600">{t('dashboard.you')}</span>}
-      </span>
-    </div>
-  );
-
-  return (
-    <>
-      {/* Máy tính: dạng bảng */}
-      <div className="hidden overflow-hidden rounded-xl border bg-white shadow-sm md:block">
-        <table className="w-full text-sm">
-          <thead className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
-            <tr>
-              <th className="px-4 py-3 font-semibold">{t('dashboard.member_col')}</th>
-              <th className="px-4 py-3 font-semibold">{t('stats.task_progress')} · 80%</th>
-              <th className="px-4 py-3 font-semibold">{t('stats.attendance')} · 20%</th>
-              <th className="px-4 py-3 font-semibold">{t('stats.total_score')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((s, i) => (
-              <tr key={s.user_id} className={`border-t ${s.user_id === myId ? 'bg-indigo-50/50' : ''}`}>
-                <td className="px-4 py-3">{nameCell(s, i + 1)}</td>
-                <td className="w-1/4 px-4 py-3">{taskCell(s)}</td>
-                <td className="w-1/4 px-4 py-3">{attendanceCell(s)}</td>
-                <td className="w-1/5 px-4 py-3">{totalCell(s)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      {/* Điện thoại: mỗi người một thẻ */}
-      <div className="space-y-3 md:hidden">
-        {rows.map((s, i) => (
-          <div key={s.user_id} className={`space-y-3 rounded-xl border p-4 shadow-sm ${s.user_id === myId ? 'bg-indigo-50/50' : 'bg-white'}`}>
-            {nameCell(s, i + 1)}
-            <MobileRow label={`${t('stats.task_progress')} · 80%`}>{taskCell(s)}</MobileRow>
-            <MobileRow label={`${t('stats.attendance')} · 20%`}>{attendanceCell(s)}</MobileRow>
-            <MobileRow label={t('stats.total_score')}>{totalCell(s)}</MobileRow>
-          </div>
+    <div className="rounded-2xl border bg-panel p-6 sm:p-10">
+      <p className="text-4xl">👋</p>
+      <h2 className="mt-3 text-xl font-semibold text-fg">{t('home.empty_title')}</h2>
+      <p className="mt-1 max-w-xl text-sm text-muted">{t('home.empty_text')}</p>
+      <ol className="mt-6 grid gap-3 md:grid-cols-3">
+        {steps.map((s) => (
+          <li key={s.n} className="rounded-xl border bg-panel-2 p-4">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent text-sm font-bold text-white">{s.n}</span>
+            <p className="mt-3 font-medium text-fg">{s.title}</p>
+            <p className="mt-1 text-sm text-muted">{s.text}</p>
+          </li>
         ))}
+      </ol>
+      <div className="mt-6 flex flex-wrap gap-2">
+        <button type="button" onClick={() => setCreating(true)} className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white hover:opacity-90">
+          {t('login.create_project')}
+        </button>
+        <p className="self-center text-sm text-muted">{t('home.empty_join_hint')}</p>
       </div>
-    </>
-  );
-}
-
-// Thanh phần trăm + con số
-function Meter({ value, color, label, sub, strong = false }) {
-  const width = Math.max(0, Math.min(100, Number(value) || 0));
-  return (
-    <div className="min-w-0">
-      <div className="flex items-baseline justify-between gap-2">
-        <span className={strong ? 'text-base font-bold text-slate-900' : 'font-semibold text-slate-800'}>{label}</span>
-        {sub && <span className="text-xs text-slate-400">{sub}</span>}
-      </div>
-      <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-100">
-        <div className={`h-full rounded-full ${color}`} style={{ width: `${width}%` }} />
-      </div>
-    </div>
-  );
-}
-
-function MobileRow({ label, children }) {
-  return (
-    <div>
-      <p className="mb-1 text-xs text-slate-500">{label}</p>
-      {children}
+      <Modal open={creating} onClose={() => setCreating(false)} size="md" title={<h2 className="text-lg font-semibold text-fg">{t('login.create_project')}</h2>}>
+        <CreateProjectForm
+          onDone={(project) => {
+            setCreating(false);
+            reload();
+            router.push(`/project/${project.id}`);
+          }}
+        />
+      </Modal>
     </div>
   );
 }

@@ -34,7 +34,7 @@ export default function LoginView() {
   const [justSignedIn, setJustSignedIn] = useState(false);
 
   if (loading) {
-    return <p className="mt-16 text-center text-sm text-slate-500">{t('login.loading')}</p>;
+    return <p className="mt-16 text-center text-sm text-muted">{t('login.loading')}</p>;
   }
 
   const loggedIn = Boolean(user) || justSignedIn;
@@ -42,8 +42,8 @@ export default function LoginView() {
   return (
     <div className="mx-auto mt-6 max-w-md sm:mt-12">
       <div className="mb-6 text-center">
-        <h1 className="text-2xl font-bold text-slate-900">{t('app.name')}</h1>
-        <p className="mt-1 text-sm text-slate-500">{t('login.subtitle')}</p>
+        <h1 className="text-2xl font-bold text-fg">{t('app.name')}</h1>
+        <p className="mt-1 text-sm text-muted">{t('login.subtitle')}</p>
       </div>
       {loggedIn ? (
         <ProjectSetup user={user} onSwitchAccount={() => setJustSignedIn(false)} />
@@ -115,12 +115,12 @@ function AuthForm({ onSignedIn }) {
 
   const tabClass = (active) =>
     `flex-1 rounded-md py-2 text-sm font-semibold transition-colors ${
-      active ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+      active ? 'bg-panel text-accent shadow-sm' : 'text-muted hover:text-fg'
     }`;
 
   return (
-    <div className="rounded-2xl border bg-white p-6 shadow-sm">
-      <div className="mb-5 flex rounded-lg bg-slate-100 p-1" role="tablist">
+    <div className="rounded-2xl border bg-panel p-6 shadow-sm">
+      <div className="mb-5 flex rounded-lg bg-panel-2 p-1" role="tablist">
         <button type="button" role="tab" aria-selected={!isSignup} className={tabClass(!isSignup)} onClick={() => switchMode('signin')}>
           {t('login.signin_tab')}
         </button>
@@ -167,7 +167,7 @@ function AuthForm({ onSignedIn }) {
             <button
               type="button"
               onClick={() => setShowPassword((v) => !v)}
-              className="absolute inset-y-0 right-0 px-3 text-xs font-medium text-slate-500 hover:text-slate-800"
+              className="absolute inset-y-0 right-0 px-3 text-xs font-medium text-muted hover:text-fg"
             >
               {showPassword ? t('login.hide_password') : t('login.show_password')}
             </button>
@@ -182,10 +182,10 @@ function AuthForm({ onSignedIn }) {
         </button>
       </form>
 
-      <div className="my-5 flex items-center gap-3 text-xs text-slate-400">
-        <span className="h-px flex-1 bg-slate-200" />
+      <div className="my-5 flex items-center gap-3 text-xs text-muted">
+        <span className="h-px flex-1 bg-line" />
         {t('login.or')}
-        <span className="h-px flex-1 bg-slate-200" />
+        <span className="h-px flex-1 bg-line" />
       </div>
 
       <Link href="/dashboard" className={secondaryButton + ' block w-full text-center'}>
@@ -249,14 +249,14 @@ function ProjectSetup({ user, onSwitchAccount }) {
   return (
     <div className="space-y-4">
       <div className="text-center">
-        {displayName && <p className="font-semibold text-slate-800">{t('login.welcome', { name: displayName })}</p>}
-        <p className="text-sm text-slate-500">{t('login.project_step')}</p>
+        {displayName && <p className="font-semibold text-fg">{t('login.welcome', { name: displayName })}</p>}
+        <p className="text-sm text-muted">{t('login.project_step')}</p>
       </div>
 
-      <form onSubmit={handleCreate} className="space-y-3 rounded-2xl border bg-white p-5 shadow-sm" noValidate>
+      <form onSubmit={handleCreate} className="space-y-3 rounded-2xl border bg-panel p-5 shadow-sm" noValidate>
         <div>
-          <h2 className="font-semibold text-slate-900">{t('login.create_project')}</h2>
-          <p className="text-xs text-slate-500">{t('login.create_hint')}</p>
+          <h2 className="font-semibold text-fg">{t('login.create_project')}</h2>
+          <p className="text-xs text-muted">{t('login.create_hint')}</p>
         </div>
         <Field label={t('login.project_name')} htmlFor="project_name">
           <input
@@ -273,10 +273,10 @@ function ProjectSetup({ user, onSwitchAccount }) {
         </button>
       </form>
 
-      <form onSubmit={handleJoin} className="space-y-3 rounded-2xl border bg-white p-5 shadow-sm" noValidate>
+      <form onSubmit={handleJoin} className="space-y-3 rounded-2xl border bg-panel p-5 shadow-sm" noValidate>
         <div>
-          <h2 className="font-semibold text-slate-900">{t('login.join_project')}</h2>
-          <p className="text-xs text-slate-500">{t('login.join_hint')}</p>
+          <h2 className="font-semibold text-fg">{t('login.join_project')}</h2>
+          <p className="text-xs text-muted">{t('login.join_hint')}</p>
         </div>
         <Field label={t('login.invite_code')} htmlFor="invite_code">
           <input
@@ -296,10 +296,10 @@ function ProjectSetup({ user, onSwitchAccount }) {
       </form>
 
       <div className="flex flex-col items-center gap-2 pt-1 text-sm">
-        <Link href="/dashboard" className="font-medium text-indigo-600 hover:underline">
+        <Link href="/dashboard" className="font-medium text-accent hover:underline">
           {t('login.go_dashboard')} →
         </Link>
-        <button type="button" onClick={handleSwitchAccount} className="text-slate-500 hover:text-slate-800">
+        <button type="button" onClick={handleSwitchAccount} className="text-muted hover:text-fg">
           {t('login.switch_account')}
         </button>
       </div>
@@ -309,26 +309,26 @@ function ProjectSetup({ user, onSwitchAccount }) {
 
 // ---------------- Thành phần nhỏ dùng chung trong file ----------------
 const inputClass =
-  'w-full rounded-lg border px-3 py-2 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100';
+  'w-full rounded-lg border bg-panel-2 px-3 py-2 text-sm text-fg outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/30';
 const primaryButton =
-  'rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60';
+  'rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60';
 const secondaryButton =
-  'rounded-lg border px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50';
+  'rounded-lg border px-4 py-2.5 text-sm font-medium text-fg-2 transition hover:bg-hover';
 
 function Field({ label, htmlFor, hint, children }) {
   return (
     <div className="space-y-1">
-      <label htmlFor={htmlFor} className="block text-sm font-medium text-slate-700">
+      <label htmlFor={htmlFor} className="block text-sm font-medium text-fg-2">
         {label}
       </label>
       {children}
-      {hint && <p className="text-xs text-slate-400">{hint}</p>}
+      {hint && <p className="text-xs text-muted">{hint}</p>}
     </div>
   );
 }
 
 function Alert({ type, children }) {
-  const style = type === 'error' ? 'border-red-200 bg-red-50 text-red-700' : 'border-emerald-200 bg-emerald-50 text-emerald-700';
+  const style = type === 'error' ? 'border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300' : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300';
   return (
     <p role={type === 'error' ? 'alert' : 'status'} className={`rounded-lg border px-3 py-2 text-sm ${style}`}>
       {children}

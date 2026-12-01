@@ -1,6 +1,59 @@
 @import "tailwindcss";
 
-/* Tailwind v4 mặc định viền màu chữ; đổi về xám nhạt cho dễ nhìn */
+/* [Tech Lead] + [Thành viên 2 – ui/redesign] Bảng màu sáng / tối theo bản mẫu giao diện.
+   Component dùng tên màu chung (bg-panel, text-fg, border-line...) nên tự đổi theo chế độ,
+   không cần viết dark: ở mọi nơi. Chế độ tối = thẻ <html class="dark">. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --tf-bg: #f6f7f9;        /* nền trang */
+  --tf-chrome: #ffffff;    /* thanh trên + sidebar */
+  --tf-panel: #ffffff;     /* thẻ, khung */
+  --tf-panel-2: #f3f4f6;   /* khung lồng bên trong */
+  --tf-hover: #eceef2;     /* rê chuột */
+  --tf-line: #e3e6eb;      /* viền */
+  --tf-fg: #12151b;        /* chữ chính */
+  --tf-fg-2: #3a4150;      /* chữ phụ đậm */
+  --tf-muted: #6b7280;     /* chữ mờ */
+  --tf-accent: #2563eb;    /* màu nhấn (xanh dương) */
+  --tf-accent-soft: rgba(37, 99, 235, 0.1);
+  color-scheme: light;
+}
+
+.dark {
+  --tf-bg: #17191e;
+  --tf-chrome: #131519;
+  --tf-panel: #1d2026;
+  --tf-panel-2: #23262d;
+  --tf-hover: #2a2e36;
+  --tf-line: #2e323b;
+  --tf-fg: #e9ebef;
+  --tf-fg-2: #c3c8d1;
+  --tf-muted: #8d93a0;
+  --tf-accent: #4f8dfd;
+  --tf-accent-soft: rgba(79, 141, 253, 0.14);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--tf-bg);
+  --color-chrome: var(--tf-chrome);
+  --color-panel: var(--tf-panel);
+  --color-panel-2: var(--tf-panel-2);
+  --color-hover: var(--tf-hover);
+  --color-line: var(--tf-line);
+  --color-fg: var(--tf-fg);
+  --color-fg-2: var(--tf-fg-2);
+  --color-muted: var(--tf-muted);
+  --color-accent: var(--tf-accent);
+  --color-accent-soft: var(--tf-accent-soft);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
 @layer base {
-  *, ::after, ::before { border-color: var(--color-slate-200, currentColor); }
+  *, ::after, ::before { border-color: var(--tf-line); }
+  body { background: var(--tf-bg); color: var(--tf-fg); }
+  ::placeholder { color: var(--tf-muted); opacity: 0.8; }
+  input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0.6; cursor: pointer; }
+  .dark input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); }
 }
