@@ -46,6 +46,7 @@ export default {
   'app.name': 'TeamFlow',
   'nav.dashboard': 'Dashboard',
   'nav.logout': 'Sign out',
+  'nav.language': 'Language',
   'login.title': 'Sign in',
   'login.email': 'Email',
   'login.password': 'Password',

@@ -47,6 +47,7 @@ export default {
   'app.name': 'TeamFlow',
   'nav.dashboard': 'Bảng điều khiển',
   'nav.logout': 'Đăng xuất',
+  'nav.language': 'Ngôn ngữ',
   'login.title': 'Đăng nhập',
   'login.email': 'Email',
   'login.password': 'Mật khẩu',
