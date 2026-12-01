@@ -3,54 +3,66 @@
 //  tiêu đề, mô tả, người làm, ngày hạn (chọn lịch, gửi 'YYYY-MM-DD'),
 //  người duyệt (chỉ hiện khi người làm là trưởng nhóm; mặc định "Cả nhóm" = null).
 // Quyền tạo (SPEC 2.5): leader/reviewer giao cho bất kỳ ai; member chỉ ghi hộ việc cho trưởng nhóm.
+// Mở từ nút ＋ trên thanh trên cùng (truyền `projects` để chọn nhóm) hoặc từ trong một nhóm (truyền `project`).
 import { useState } from 'react';
 import { useT } from '@/lib/i18n';
 import { todayVN } from '@/lib/time';
 import { createTask } from '@/services/taskService';
 import Modal from './Modal';
+import { errorText } from './errorText';
 
-function errorMessage(t, err) {
-  const code = typeof err === 'string' ? err : err?.code || err?.message || '';
-  if (code === 'not_implemented') return t('detail.not_ready');
-  const key = 'errors.' + code;
-  const text = t(key);
-  return text === key ? t('detail.err_generic') : text;
-}
-
-export default function CreateTaskModal({ open, project, myId, myRole, initialTitle = '', onClose, onCreated }) {
+export default function CreateTaskModal({ open, project, projects, myId, myRole, roleIn, initialTitle = '', onClose, onCreated }) {
+  const { t } = useT();
   if (!open) return null;
-  // Tách phần thân ra để mỗi lần mở là một form mới, điền sẵn initialTitle
+  // Mỗi lần mở là một form mới, điền sẵn initialTitle
   return (
-    <Modal open onClose={onClose} size="md" title={<CreateTitle />}>
-      <CreateTaskForm project={project} myId={myId} myRole={myRole} initialTitle={initialTitle} onClose={onClose} onCreated={onCreated} />
+    <Modal open onClose={onClose} size="md" title={<h2 className="text-lg font-semibold text-fg">{t('action.create_task')}</h2>}>
+      <CreateTaskForm
+        project={project}
+        projects={projects}
+        myId={myId}
+        myRole={myRole}
+        roleIn={roleIn}
+        initialTitle={initialTitle}
+        onClose={onClose}
+        onCreated={onCreated}
+      />
     </Modal>
   );
 }
 
-function CreateTitle() {
+function CreateTaskForm({ project: fixedProject, projects = [], myId, myRole, roleIn, initialTitle, onClose, onCreated }) {
   const { t } = useT();
-  return <h2 className="text-lg font-semibold text-slate-900">{t('action.create_task')}</h2>;
-}
-
-function CreateTaskForm({ project, myId, myRole, initialTitle, onClose, onCreated }) {
-  const { t } = useT();
-  const isMember = myRole === 'member';
   const today = todayVN();
 
-  // member chỉ được giao cho trưởng nhóm (SPEC 2.5)
-  const assignable = isMember ? project.members.filter((m) => m.user_id === project.owner_id) : project.members;
+  const [projectId, setProjectId] = useState(fixedProject?.id ?? projects[0]?.id ?? '');
+  const project = fixedProject?.id === projectId ? fixedProject : projects.find((p) => p.id === projectId) ?? fixedProject;
+  const role = roleIn ? roleIn(projectId) : myRole;
+  const isMember = role === 'member';
 
   const [title, setTitle] = useState(initialTitle.slice(0, 200));
   const [description, setDescription] = useState('');
-  const [assigneeId, setAssigneeId] = useState(isMember ? project.owner_id : '');
+  const [assigneeId, setAssigneeId] = useState(isMember ? project?.owner_id ?? '' : '');
   const [deadline, setDeadline] = useState('');
   const [reviewerId, setReviewerId] = useState(''); // '' = Cả nhóm (null)
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
+  if (!project) return null;
+
+  // member chỉ được giao cho trưởng nhóm (SPEC 2.5)
+  const assignable = isMember ? project.members.filter((m) => m.user_id === project.owner_id) : project.members;
   const isLeaderTask = assigneeId === project.owner_id;
   // Người duyệt chính của việc trưởng nhóm: bất kỳ ai trừ trưởng nhóm
   const reviewerOptions = project.members.filter((m) => m.user_id !== project.owner_id);
+
+  const changeProject = (id) => {
+    setProjectId(id);
+    const p = projects.find((x) => x.id === id);
+    const r = roleIn ? roleIn(id) : myRole;
+    setAssigneeId(r === 'member' ? p?.owner_id ?? '' : '');
+    setReviewerId('');
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -73,13 +85,25 @@ function CreateTaskForm({ project, myId, myRole, initialTitle, onClose, onCreate
       onCreated?.(task);
       onClose();
     } catch (err) {
-      setError(errorMessage(t, err));
+      setError(errorText(t, err));
       setBusy(false);
     }
   };
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+      {!fixedProject && projects.length > 1 && (
+        <Field label={t('create.project')} htmlFor="ct_project">
+          <select id="ct_project" className={inputClass} value={projectId} onChange={(e) => changeProject(e.target.value)}>
+            {projects.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name}
+              </option>
+            ))}
+          </select>
+        </Field>
+      )}
+
       <Field label={t('create.title_label')} htmlFor="ct_title">
         <input id="ct_title" className={inputClass} value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t('create.title_placeholder')} autoFocus />
       </Field>
@@ -126,20 +150,16 @@ function CreateTaskForm({ project, myId, myRole, initialTitle, onClose, onCreate
       )}
 
       {error && (
-        <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+        <p role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-300">
           {error}
         </p>
       )}
 
       <div className="flex justify-end gap-2 pt-1">
-        <button type="button" onClick={onClose} disabled={busy} className="rounded-lg border px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+        <button type="button" onClick={onClose} disabled={busy} className="rounded-lg border px-4 py-2 text-sm font-semibold text-fg-2 hover:bg-hover">
           {t('detail.cancel')}
         </button>
-        <button
-          type="submit"
-          disabled={busy}
-          className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
-        >
+        <button type="submit" disabled={busy} className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60">
           {busy ? t('detail.processing') : t('action.create_task')}
         </button>
       </div>
@@ -150,14 +170,14 @@ function CreateTaskForm({ project, myId, myRole, initialTitle, onClose, onCreate
 function Field({ label, htmlFor, hint, children }) {
   return (
     <div className="space-y-1">
-      <label htmlFor={htmlFor} className="block text-sm font-medium text-slate-700">
+      <label htmlFor={htmlFor} className="block text-sm font-medium text-fg-2">
         {label}
       </label>
       {children}
-      {hint && <p className="text-xs text-slate-400">{hint}</p>}
+      {hint && <p className="text-xs text-muted">{hint}</p>}
     </div>
   );
 }
 
 const inputClass =
-  'w-full rounded-lg border bg-white px-3 py-2 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-50 disabled:text-slate-500';
+  'w-full rounded-lg border bg-panel-2 px-3 py-2 text-sm text-fg outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20 disabled:opacity-60';

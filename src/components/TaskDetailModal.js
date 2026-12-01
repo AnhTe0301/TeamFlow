@@ -13,7 +13,7 @@ import { taskAction, getTask } from '@/services/taskService';
 import Modal from './Modal';
 import Avatar from './Avatar';
 import TaskTimeline, { formatDay } from './TaskTimeline';
-import { STATUS_STYLES, deadlineTag } from './TaskCard';
+import { StatusPill, deadlineTag } from './TaskCard';
 
 const MAX_FILE = 10 * 1024 * 1024; // 10MB (SPEC 5.2)
 const ACCEPT = 'image/jpeg,image/png,image/webp,image/gif,application/pdf,.docx,.zip';
@@ -96,16 +96,14 @@ export default function TaskDetailModal({ task, project, myId, myRole, onClose, 
   const header = (
     <div>
       <div className="flex flex-wrap items-center gap-2">
-        <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${STATUS_STYLES[task.status] ?? ''}`}>
-          {t('status.' + task.status)}
-        </span>
+        <StatusPill status={task.status} />
         {tag && (
-          <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${tag.type === 'overdue' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800'}`}>
+          <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${tag.type === 'overdue' ? 'bg-red-500/15 text-red-700 dark:text-red-300' : 'bg-amber-500/15 text-amber-800 dark:text-amber-200'}`}>
             {t('deadline.' + tag.type)}
           </span>
         )}
       </div>
-      <h2 className="mt-1.5 text-lg font-semibold text-slate-900">{task.title}</h2>
+      <h2 className="mt-1.5 text-lg font-semibold text-fg">{task.title}</h2>
     </div>
   );
 
@@ -113,7 +111,7 @@ export default function TaskDetailModal({ task, project, myId, myRole, onClose, 
     <Modal open onClose={onClose} title={header}>
       <div className="space-y-5">
         {/* ---- Thông tin ---- */}
-        <dl className="grid grid-cols-1 gap-3 rounded-xl bg-slate-50 p-4 text-sm sm:grid-cols-2">
+        <dl className="grid grid-cols-1 gap-3 rounded-xl bg-panel-2 p-4 text-sm sm:grid-cols-2">
           <Info label={t('workspace.assignee')}>
             <span className="flex items-center gap-2">
               <Avatar name={task.assignee.full_name} url={task.assignee.avatar_url} size="sm" />
@@ -135,8 +133,8 @@ export default function TaskDetailModal({ task, project, myId, myRole, onClose, 
         </dl>
 
         <div>
-          <h3 className="mb-1 text-sm font-semibold text-slate-700">{t('detail.description')}</h3>
-          <p className="whitespace-pre-wrap text-sm text-slate-600">{task.description || t('detail.no_description')}</p>
+          <h3 className="mb-1 text-sm font-semibold text-fg-2">{t('detail.description')}</h3>
+          <p className="whitespace-pre-wrap text-sm text-fg-2">{task.description || t('detail.no_description')}</p>
         </div>
 
         {/* ---- Lời nhắc theo tình huống ---- */}
@@ -193,7 +191,7 @@ export default function TaskDetailModal({ task, project, myId, myRole, onClose, 
               )}
             </div>
 
-            {can.submit && can.submitBlocked && <p className="text-xs text-amber-700">{t('detail.need_update_first')}</p>}
+            {can.submit && can.submitBlocked && <p className="text-xs text-amber-700 dark:text-amber-300">{t('detail.need_update_first')}</p>}
 
             {panel === 'update' && (
               <UpdateForm projectId={project.id} busy={busy === 'update'} onCancel={() => setPanel('')} onSubmit={(body) => run('update', body)} />
@@ -214,14 +212,14 @@ export default function TaskDetailModal({ task, project, myId, myRole, onClose, 
         )}
 
         {error && (
-          <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+          <p role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-300">
             {error}
           </p>
         )}
 
         {/* ---- Dòng thời gian ---- */}
         <div>
-          <h3 className="mb-3 text-sm font-semibold text-slate-700">{t('timeline')}</h3>
+          <h3 className="mb-3 text-sm font-semibold text-fg-2">{t('timeline')}</h3>
           <TaskTimeline updates={task.updates ?? []} />
         </div>
       </div>
@@ -271,7 +269,7 @@ function UpdateForm({ projectId, busy, onCancel, onSubmit }) {
       />
       <input className={inputClass} placeholder={t('detail.link_placeholder')} value={link} onChange={(e) => setLink(e.target.value)} disabled={!!file} />
       <div>
-        <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-indigo-600 hover:underline">
+        <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-accent hover:underline">
           📎 {t('detail.attach_file')}
           <input
             type="file"
@@ -284,17 +282,17 @@ function UpdateForm({ projectId, busy, onCancel, onSubmit }) {
           />
         </label>
         {file ? (
-          <span className="ml-2 text-sm text-slate-600">
+          <span className="ml-2 text-sm text-fg-2">
             {file.name}{' '}
-            <button type="button" className="text-slate-400 hover:text-red-600" onClick={() => setFile(null)} aria-label={t('detail.cancel')}>
+            <button type="button" className="text-muted hover:text-red-600 dark:text-red-400" onClick={() => setFile(null)} aria-label={t('detail.cancel')}>
               ✕
             </button>
           </span>
         ) : (
-          <span className="ml-2 text-xs text-slate-400">{t('detail.file_hint')}</span>
+          <span className="ml-2 text-xs text-muted">{t('detail.file_hint')}</span>
         )}
       </div>
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
       <FormButtons busy={busy || uploading} onCancel={onCancel} />
     </form>
   );
@@ -313,11 +311,11 @@ function RequestChangesForm({ busy, onCancel, onSubmit }) {
   };
 
   const option = (value, label, hint) => (
-    <label className={`flex cursor-pointer gap-3 rounded-lg border p-3 ${reset === value ? 'border-indigo-500 bg-indigo-50' : 'hover:bg-slate-50'}`}>
+    <label className={`flex cursor-pointer gap-3 rounded-lg border p-3 ${reset === value ? 'border-accent bg-accent-soft' : 'hover:bg-hover'}`}>
       <input type="radio" name="reset_submit" className="mt-1" checked={reset === value} onChange={() => setReset(value)} />
       <span>
-        <span className="block text-sm font-medium text-slate-800">{label}</span>
-        <span className="block text-xs text-slate-500">{hint}</span>
+        <span className="block text-sm font-medium text-fg">{label}</span>
+        <span className="block text-xs text-muted">{hint}</span>
       </span>
     </label>
   );
@@ -338,7 +336,7 @@ function RequestChangesForm({ busy, onCancel, onSubmit }) {
         {option(false, t('review.keep_submit'), t('detail.keep_hint'))}
         {option(true, t('review.reset_submit'), t('detail.reset_hint'))}
       </div>
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
       <FormButtons busy={busy} onCancel={onCancel} />
     </form>
   );
@@ -362,14 +360,14 @@ function EditDeadlineForm({ current, lang, busy, onCancel, onSubmit }) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3 rounded-xl border p-4" noValidate>
-      <p className="text-xs text-slate-500">
+      <p className="text-xs text-muted">
         {t('workspace.deadline')}: <span className="font-medium">{formatDay(currentDay, lang)}</span> · {t('detail.edit_deadline_hint')}
       </p>
-      <label className="block text-sm font-medium text-slate-700">
+      <label className="block text-sm font-medium text-fg-2">
         {t('detail.new_deadline')}
         <input type="date" min={today} className={inputClass + ' mt-1'} value={value} onChange={(e) => setValue(e.target.value)} />
       </label>
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
       <FormButtons busy={busy} onCancel={onCancel} />
     </form>
   );
@@ -394,21 +392,21 @@ function FormButtons({ busy, onCancel }) {
 function Info({ label, children }) {
   return (
     <div>
-      <dt className="text-xs text-slate-500">{label}</dt>
-      <dd className="mt-0.5 font-medium text-slate-800">{children}</dd>
+      <dt className="text-xs text-muted">{label}</dt>
+      <dd className="mt-0.5 font-medium text-fg">{children}</dd>
     </div>
   );
 }
 
 function Hint({ children }) {
-  return <p className="rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-sky-800">{children}</p>;
+  return <p className="rounded-lg border border-sky-500/30 bg-sky-500/10 px-3 py-2 text-sm text-sky-800 dark:text-sky-200">{children}</p>;
 }
 
 const inputClass =
-  'w-full rounded-lg border px-3 py-2 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-50';
+  'w-full rounded-lg border bg-panel-2 px-3 py-2 text-sm text-fg outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/30 disabled:opacity-60';
 const btnBase = 'rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50';
-const btnPrimary = `${btnBase} bg-indigo-600 text-white hover:bg-indigo-700`;
-const btnSuccess = `${btnBase} bg-emerald-600 text-white hover:bg-emerald-700`;
-const btnWarning = `${btnBase} border border-orange-300 text-orange-700 hover:bg-orange-50`;
-const btnSecondary = `${btnBase} border text-slate-700 hover:bg-slate-50`;
-const btnActive = `${btnBase} border border-indigo-500 bg-indigo-50 text-indigo-700`;
+const btnPrimary = `${btnBase} bg-accent text-white hover:opacity-90`;
+const btnSuccess = `${btnBase} bg-emerald-600 text-white hover:bg-emerald-500`;
+const btnWarning = `${btnBase} border border-orange-500/40 text-orange-700 hover:bg-orange-500/10 dark:text-orange-300`;
+const btnSecondary = `${btnBase} border text-fg-2 hover:bg-hover`;
+const btnActive = `${btnBase} border border-accent bg-accent-soft text-accent`;

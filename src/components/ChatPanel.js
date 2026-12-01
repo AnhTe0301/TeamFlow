@@ -188,15 +188,15 @@ export default function ChatPanel({ project, myId, onOpenTask, onCreateTaskFrom 
   const isCommand = COMMAND_RE.test(text);
 
   return (
-    <section className="flex h-[70vh] min-h-[420px] flex-col rounded-xl border bg-white shadow-sm md:h-[calc(100vh-11rem)]">
+    <section className="flex h-[70vh] min-h-[420px] flex-col rounded-xl border bg-panel shadow-sm md:h-[calc(100vh-11rem)]">
       <div className="border-b px-4 py-3">
-        <h2 className="font-semibold text-slate-900">{t('workspace.chat')}</h2>
+        <h2 className="font-semibold text-fg">{t('workspace.chat')}</h2>
       </div>
 
       {/* ---- Danh sách tin ---- */}
-      <div ref={listRef} className="flex-1 space-y-4 overflow-y-auto bg-slate-50/60 px-4 py-4">
+      <div ref={listRef} className="flex-1 space-y-4 overflow-y-auto bg-bg px-4 py-4">
         {messages.length === 0 ? (
-          <p className="pt-10 text-center text-sm text-slate-500">{t('chat.empty')}</p>
+          <p className="pt-10 text-center text-sm text-muted">{t('chat.empty')}</p>
         ) : (
           messages.map((m) => (
             <ChatBubble
@@ -216,31 +216,31 @@ export default function ChatPanel({ project, myId, onOpenTask, onCreateTaskFrom 
       {/* ---- Ô nhập ---- */}
       <div className="space-y-2 border-t p-3">
         {replyTo && (
-          <div className="flex items-start justify-between gap-2 rounded-lg bg-slate-100 px-3 py-2 text-xs">
+          <div className="flex items-start justify-between gap-2 rounded-lg bg-panel-2 px-3 py-2 text-xs">
             <div className="min-w-0">
-              <p className="font-semibold text-slate-700">
+              <p className="font-semibold text-fg-2">
                 {t('chat.replying_to', { name: replyTo.sender?.full_name ?? t('chat.bot') })}
               </p>
-              <p className="truncate text-slate-500">{replyTo.content}</p>
+              <p className="truncate text-muted">{replyTo.content}</p>
             </div>
-            <button type="button" onClick={() => setReplyTo(null)} className="text-slate-400 hover:text-slate-700" aria-label={t('chat.cancel_reply')}>
+            <button type="button" onClick={() => setReplyTo(null)} className="text-muted hover:text-fg" aria-label={t('chat.cancel_reply')}>
               ✕
             </button>
           </div>
         )}
 
         {file && (
-          <div className="flex items-center justify-between gap-2 rounded-lg bg-slate-100 px-3 py-2 text-xs text-slate-700">
+          <div className="flex items-center justify-between gap-2 rounded-lg bg-panel-2 px-3 py-2 text-xs text-fg-2">
             <span className="truncate">📎 {file.name}</span>
-            <button type="button" onClick={() => setFile(null)} className="text-slate-400 hover:text-slate-700" aria-label={t('detail.cancel')}>
+            <button type="button" onClick={() => setFile(null)} className="text-muted hover:text-fg" aria-label={t('detail.cancel')}>
               ✕
             </button>
           </div>
         )}
 
-        {isCommand && <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">💡 {t('chat.command_hint')}</p>}
+        {isCommand && <p className="rounded-lg bg-amber-500/10 px-3 py-2 text-xs text-amber-800 dark:text-amber-200">💡 {t('chat.command_hint')}</p>}
         {error && (
-          <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700">
+          <p role="alert" className="rounded-lg bg-red-500/10 px-3 py-2 text-xs text-red-700 dark:text-red-300">
             {error}
           </p>
         )}
@@ -255,7 +255,7 @@ export default function ChatPanel({ project, myId, onOpenTask, onCreateTaskFrom 
             onClick={() => fileRef.current?.click()}
             title={t('detail.attach_file')}
             aria-label={t('detail.attach_file')}
-            className="rounded-lg p-2 text-lg leading-none text-slate-500 hover:bg-slate-100"
+            className="rounded-lg p-2 text-lg leading-none text-muted hover:bg-hover"
           >
             📎
           </button>
@@ -270,14 +270,14 @@ export default function ChatPanel({ project, myId, onOpenTask, onCreateTaskFrom 
             onClick={(e) => updatePopup(text, e.currentTarget.selectionStart)}
             onBlur={() => setTimeout(() => setPopup(null), 150)}
             placeholder={t('chat.placeholder')}
-            className="max-h-32 min-h-[40px] flex-1 resize-none rounded-lg border px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+            className="max-h-32 min-h-[40px] flex-1 resize-none rounded-lg border bg-panel-2 px-3 py-2 text-sm text-fg outline-none focus:border-accent focus:ring-2 focus:ring-accent/30"
           />
 
           <button
             type="button"
             onClick={handleSend}
             disabled={sending || (!text.trim() && !file)}
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {sending ? t('chat.sending') : t('chat.send')}
           </button>
