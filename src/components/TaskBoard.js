@@ -40,7 +40,7 @@ export default function TaskBoard({ tasks = [], onOpenTask, actions = null }) {
       </div>
 
       {/* Trên điện thoại các nút lọc cuộn ngang */}
-      <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+            <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] md:flex-wrap md:overflow-visible">
         {chip('all', t('board.all'), tasks.length)}
         {STATUSES.map((s) => chip(s, t('status.' + s), countOf(s)))}
       </div>
