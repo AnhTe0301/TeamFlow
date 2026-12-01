@@ -59,6 +59,12 @@ export default {
   'workspace.chat': 'Chat nhóm',
   'workspace.assignee': 'Người làm',
   'workspace.deadline': 'Hạn chót',
+  'task.reviewer': 'Người duyệt',
+  'task.hours_left': 'còn {n} giờ',
+  'task.days_late': 'trễ {n} ngày',
+  'task.updates_count': '{n} cập nhật',
+  'board.all': 'Tất cả',
+  'board.empty': 'Không có công việc nào',
   'chat.bot': 'Bot',
   'placeholder.note': 'Trang tạm dùng dữ liệu mẫu. Thành viên 2 sẽ thay bằng giao diện thật.',
 };
