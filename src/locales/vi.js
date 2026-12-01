@@ -42,6 +42,7 @@ export default {
   'errors.not_found': 'Không tìm thấy',
   'errors.invalid_transition': 'Không thể thực hiện ở trạng thái hiện tại',
   'errors.state_changed': 'Công việc vừa thay đổi, vui lòng tải lại trang',
+  'errors.server_error': 'Có lỗi xảy ra, vui lòng thử lại',
 
   // --- Khóa cho các trang tạm (Thành viên 2 sửa/thêm thoải mái) ---
   'app.name': 'TeamFlow',
