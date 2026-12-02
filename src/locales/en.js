@@ -229,6 +229,7 @@ export default {
   'activity.approve': 'approved',
   'activity.request_changes': 'requested changes on',
   'activity.edit': 'changed the deadline of',
+  'workspace.tab_overview': 'Overview',
   'workspace.tab_tasks': 'Tasks',
   'workspace.tab_scores': 'Scores',
   'workspace.tab_members': 'Members',

@@ -230,6 +230,7 @@ export default {
   'activity.approve': 'duyệt đạt',
   'activity.request_changes': 'yêu cầu sửa',
   'activity.edit': 'đổi hạn chót',
+  'workspace.tab_overview': 'Tổng quan',
   'workspace.tab_tasks': 'Công việc',
   'workspace.tab_scores': 'Bảng điểm',
   'workspace.tab_members': 'Thành viên',

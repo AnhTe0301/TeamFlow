@@ -1,6 +1,7 @@
 'use client';
 // [Thành viên 2] Trang nhóm (cùng phong cách bản mẫu):
 //  - Đầu trang: chấm màu + tên nhóm, mã mời (bấm để chép), vai trò của bạn, nút Tạo công việc.
+//  - Tab "Tổng quan" (mặc định): bảng 3 cột Chưa làm / Đang làm / Hoàn thành (OverviewBoard).
 //  - Tab "Công việc": bảng công việc (lọc trạng thái, nhãn hạn) + khung chat bên phải.
 //  - Tab "Bảng điểm": điểm đóng góp từng thành viên (SPEC 2.8).
 //  - Tab "Thành viên": danh sách + vai trò; trưởng nhóm đổi Người duyệt / Thành viên (PATCH /api/projects/role).
@@ -13,6 +14,7 @@ import { getTask } from '@/services/taskService';
 import { changeRole, deleteProject } from '@/services/projectService';
 import { useAppData } from '@/components/AppData';
 import TaskBoard from '@/components/TaskBoard';
+import OverviewBoard from '@/components/OverviewBoard';
 import TaskDetailModal from '@/components/TaskDetailModal';
 import CreateTaskModal from '@/components/CreateTaskModal';
 import ChatPanel from '@/components/ChatPanel';
@@ -21,7 +23,7 @@ import Avatar from '@/components/Avatar';
 import Modal from '@/components/Modal';
 import { ProjectDot } from '@/components/TaskCard';
 import { errorText } from '@/components/errorText';
-import { IconChart, IconList, IconPlus, IconUsers } from '@/components/Icons';
+import { IconBoard, IconChart, IconList, IconPlus, IconUsers } from '@/components/Icons';
 import { FIELD, FOCUS_RING } from '@/components/fieldStyles';
 
 export default function WorkspaceView() {
@@ -38,7 +40,7 @@ function Workspace() {
   const router = useRouter();
   const { t } = useT();
   const { loading, projectById, tasks, myId, isDemo, demoUserId, setDemoUserId, roleIn, colorOf, upsertTask, reload } = useAppData();
-  const [tab, setTab] = useState('tasks');
+  const [tab, setTab] = useState('overview');
   const [openTaskId, setOpenTaskId] = useState(null);
   const [createFor, setCreateFor] = useState(null); // null = đóng; { title } = đang mở
   const [copied, setCopied] = useState(false);
@@ -90,6 +92,7 @@ function Workspace() {
   };
 
   const tabs = [
+    { key: 'overview', label: t('workspace.tab_overview'), icon: IconBoard },
     { key: 'tasks', label: t('workspace.tab_tasks'), icon: IconList },
     { key: 'scores', label: t('workspace.tab_scores'), icon: IconChart },
     { key: 'members', label: t('workspace.tab_members'), icon: IconUsers },
@@ -174,6 +177,8 @@ function Workspace() {
           </div>
         </div>
       )}
+
+      {tab === 'overview' && <OverviewBoard tasks={projectTasks} onOpenTask={(task) => setOpenTaskId(task.id)} />}
 
       {tab === 'scores' && <Scoreboard projectId={id} myId={myId} />}
 
