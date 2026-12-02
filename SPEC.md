@@ -1,8 +1,8 @@
-# ĐẶC TẢ DỰ ÁN: TEAMFLOW (WEB APP) — v3.2
+# ĐẶC TẢ DỰ ÁN: TEAMFLOW (WEB APP) — v3.3
 
 > **Tài liệu chuẩn (Single Source of Truth):** Mọi thành viên trong nhóm (Tech Lead, UI, Logic/Backend) bắt buộc tuân thủ cấu trúc dữ liệu, quy tắc nghiệp vụ và phân chia thư mục trong tài liệu này để đảm bảo ghép code không xung đột. Gặp chỗ SPEC chưa nói rõ: **hỏi Tech Lead và cập nhật SPEC**, không tự đoán.
 >
-> Phiên bản: v3.2 (30/11/2026). Lịch sử thay đổi ở Mục 10.
+> Phiên bản: v3.3 (02/12/2026). Lịch sử thay đổi ở Mục 10.
 >
 > **Quy ước tên gọi:** Trong code (bảng, cột, API, biến) dùng **tiếng Anh**. Chữ hiển thị cho người dùng lấy từ **từ điển song ngữ** ở Mục 7, không viết cứng trong code. Trong tài liệu này, tên tiếng Việt và tên trong code đi cặp với nhau theo bảng 7.3.
 
@@ -472,6 +472,7 @@ teamflow/
    * **Ưu tiên số 1:** viết `mockData.js` theo Mục 6 và hai file từ điển trước khi hai thành viên kia bắt đầu.
 2. **Thành viên 2 (100% UI - Chỉ sửa `src/components/`, `src/views/` và thêm khóa vào `src/locales/`):**
    * `WorkspaceView`: Bảng công việc (nhãn Sắp đến hạn / Quá hạn), Modal Chi tiết công việc (Dòng thời gian công việc từ `task_updates`, hiển thị nhãn cho tiền tố `[RESET_SUBMIT]`, `[AUTO_APPROVE]` và bản ghi `edit`), form Cập nhật tiến độ, nút Bắt đầu / Gửi duyệt / Duyệt đạt / Yêu cầu sửa (ẩn theo bảng 2.2 và quyền 2.4), tùy chọn giữ/đặt lại mốc gửi khi yêu cầu sửa, Khung Chat (popup `@` cho mọi tin nhắn, thẻ công việc nhúng, mở file qua signed URL), modal "Tạo công việc" (2.6 mục 3).
+   * `WorkspaceView` — tab **Tổng quan** (tab đầu tiên, mở mặc định): bảng 3 cột kiểu Kanban, chỉ đọc, không kéo thả. **Chưa làm** = `todo`; **Đang làm** = `in_progress`, `in_review`, `needs_changes` (mỗi thẻ có nhãn trạng thái để phân biệt); **Hoàn thành** = `done`. Mỗi cột ghi số việc, thẻ sắp theo hạn chót như danh sách. Bấm thẻ mở đúng Modal Chi tiết công việc như tab Công việc. Không thêm cột database, dùng lại dữ liệu đang có.
    * `DashboardView`: so sánh Tiến độ công việc, Chuyên cần và cột **Điểm tổng** của từng thành viên.
    * `LoginView`: đăng nhập / đăng ký (email, mật khẩu, họ tên) qua `authService`, tạo nhóm hoặc nhập `invite_code`. Biết ai đang đăng nhập bằng `useAuth()`.
    * Nút chuyển ngôn ngữ VI / EN. Mọi chữ qua `t(...)`.
@@ -509,6 +510,9 @@ Viết test cho các hàm thuần trong `src/lib/time.js` và `src/app/api/_lib/
 ---
 
 ## 10. Lịch sử thay đổi
+
+### v3.3 (so với v3.2)
+1. **Tab Tổng quan** trong trang nhóm (xem 8.2, `WorkspaceView`): bảng 3 cột Chưa làm / Đang làm / Hoàn thành giống GitHub Projects, để nhìn nhanh tiến độ thay vì danh sách dài. Chỉ đổi giao diện: không đổi database, API hay quy tắc trạng thái. Thêm một khóa từ điển `workspace.tab_overview`; tên cột dùng lại `status.todo`, `status.in_progress`, `status.done`.
 
 ### v3.2 (so với v3.1)
 1. **Đổi tên trong code sang tiếng Anh kiểu làm việc nhóm** (bỏ chất GitHub):
